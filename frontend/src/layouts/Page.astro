@@ -1,0 +1,56 @@
+---
+import { languages, pathOf, sections, type Language, type Section } from '../i18n/routes';
+import { languageNames, siteName, ui } from '../i18n/ui';
+import Base from './Base.astro';
+
+interface Props {
+  section: Section;
+  language: Language;
+}
+
+const { section, language } = Astro.props;
+const labels = ui[language];
+const isHome = section === 'home';
+const heading = isHome ? siteName : labels.sections[section];
+const title = isHome ? siteName : `${heading} | ${siteName}`;
+const menu = sections.filter((entry) => entry !== 'home');
+---
+
+<Base {title} {language} page={{ section, description: labels.descriptions[section] }}>
+  <header>
+    <a href={pathOf('home', language)} aria-current={isHome ? 'page' : undefined}>
+      {siteName}
+    </a>
+    <nav aria-label={labels.mainMenu}>
+      <ul>
+        {menu.map((entry) => (
+          <li>
+            <a href={pathOf(entry, language)} aria-current={entry === section ? 'page' : undefined}>
+              {labels.sections[entry]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-label={labels.languageMenu}>
+      <ul>
+        {languages.map((other) => (
+          <li>
+            <a
+              href={pathOf(section, other)}
+              hreflang={other}
+              lang={other}
+              aria-current={other === language ? 'page' : undefined}
+            >
+              {languageNames[other]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>{heading}</h1>
+    <slot />
+  </main>
+</Base>

@@ -17,7 +17,7 @@ Copy to `frontend/src/assets/` only `old/images/bg-fitness.jpg` and `old/images/
 Self-host Open Sans and a handwritten title font, both under an open licence, with the licence files in the repository. The original title font must not be copied: it has no licence. Compare at least three candidates with the original title in one screenshot; check that they draw `áéíóúñüçÁÉÍÓÚÑ¿¡ª`. Choose the closest; the user has the last word.
 
 ## Step 3 — Tokens and layout
-CSS custom properties in `base.css` for colour, type and spacing. Fixed full-screen background (it may be enlarged) with the fine diagonal pattern made in CSS. White square-cornered panel: logo, uppercase menu and languages on the left, content on the right. The page scrolls; no inner scroll areas. Languages are written names, not flags.
+CSS custom properties in `base.css` for colour, type and spacing. Fixed full-screen background (it may be enlarged) with the fine diagonal pattern made in CSS. White square-cornered panel: logo, uppercase menu and languages on the left, content on the right. The page scrolls; no inner scroll areas. Decide whether a skip link before the menu is needed, and add it if so. Languages are written names, not flags.
 
 ## Step 4 — Home
 Photo, panel with logo and menu, and 16 translucent white squares, 50 px, rotated, at positions fixed in the code, `aria-hidden`. They must not cover the menu at any width.

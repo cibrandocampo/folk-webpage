@@ -9,8 +9,8 @@ each task locally and skips its push step.
 
 | ID | Title | Depends on | Status | QA |
 |----|-------|------------|--------|----|
-| T001 | Routes, languages, sitemap and 404 | — | Pending | — |
-| T002 | End-to-end suite | T001 | Pending | — |
+| T001 | Routes, languages, sitemap and 404 | — | Completed | Approved |
+| T002 | End-to-end suite | T001 | In progress | — |
 | T003 | Look: background, panel, menu, fonts and home | T002 | Pending | — |
 | T004 | Transition from the home page to a section | T003 | Pending | — |
 | T005 | Presentation, videos and contact | T003 | Pending | — |

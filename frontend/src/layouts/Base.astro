@@ -1,32 +1,49 @@
 ---
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { alternatesOf, languages, pathOf, type Language, type Section } from '../i18n/routes';
+import { openGraphLocales, siteName } from '../i18n/ui';
 import '../styles/base.css';
 
 interface Props {
   title: string;
-  description: string;
+  language: Language;
+  /** Content pages only: without it the page is not indexed and declares no canonical or alternates. */
+  page?: { section: Section; description: string };
 }
 
-const { title, description } = Astro.props;
-const lang = Astro.currentLocale ?? 'gl';
+const { title, language, page } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="alternate" hreflang="gl" href={getAbsoluteLocaleUrl('gl')} />
-    <link rel="alternate" hreflang="es" href={getAbsoluteLocaleUrl('es')} />
-    <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en')} />
-    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('gl')} />
+    {page ? (
+      <>
+        <meta name="description" content={page.description} />
+        <link rel="canonical" href={absolute(pathOf(page.section, language))} />
+        {alternatesOf(page.section).map(({ lang, path }) => (
+          <link rel="alternate" hreflang={lang} href={absolute(path)} />
+        ))}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={page.description} />
+        <meta property="og:url" content={absolute(pathOf(page.section, language))} />
+        <meta property="og:locale" content={openGraphLocales[language]} />
+        {languages
+          .filter((other) => other !== language)
+          .map((other) => (
+            <meta property="og:locale:alternate" content={openGraphLocales[other]} />
+          ))}
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
   </head>
   <body>
-    <main>
-      <slot />
-    </main>
+    <slot />
   </body>
 </html>

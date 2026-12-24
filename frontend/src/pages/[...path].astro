@@ -1,0 +1,15 @@
+---
+import { pages } from '../i18n/routes';
+import Page from '../layouts/Page.astro';
+
+export function getStaticPaths() {
+  return pages.map(({ section, language, path }) => ({
+    params: { path: path.replace(/^\/|\/$/g, '') || undefined },
+    props: { section, language },
+  }));
+}
+
+const { section, language } = Astro.props;
+---
+
+<Page {section} {language} />

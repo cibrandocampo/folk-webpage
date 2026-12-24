@@ -47,3 +47,70 @@ Files under `docs/tasks/evidence/T001/`.
 | `frontend/src/i18n/routes.ts`, `ui.ts` | create |
 | `frontend/src/layouts/Base.astro`, `frontend/astro.config.mjs` | edit |
 | `frontend/src/pages/` | replace the three home pages; add the generated pages and the 404 |
+
+## Execution evidence
+**Date**: 2026-12-24
+**Files**: `frontend/src/i18n/routes.ts`, `ui.ts` — route map and labels · `frontend/src/layouts/Base.astro`,
+`Page.astro` — document head; menu and language switch · `frontend/src/pages/[...path].astro`, `404.astro` ·
+`frontend/astro.config.mjs` — sitemap alternates and `/uk/` from the map · `frontend/eslint.config.js`
+
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | Lint, types and build | `qa.txt` | PASS |
+| 2 | Generated pages | `pages.txt` | PASS |
+| 3 | Reciprocal alternates and sitemap (`alternates.mjs`) | `alternates.txt` | PASS |
+| 4 | 404 page | `404.txt` | PASS |
+| 5 | A page outside the route map (added to a copy) stops the build | `guard.txt` | PASS (exit 1) |
+
+### Decisions
+- The English menu keeps the band's own names ("On the Stage", "Audiovisual"); only the slugs are plain.
+- A page without a section (the 404) gets `noindex` and no canonical or alternates from the layout itself.
+- The build fails if a page is not in the route map: a `check-routes` hook in `astro.config.mjs`, because
+  the sitemap integration only logs errors (B1 of the first QA round).
+- ESLint did not read `.ts` files; it does now. The type checker covers undefined and mistyped names.
+- Page descriptions are new texts, provisional until T009.
+
+## QA — RETURNED (round 1)
+
+**Date**: 2026-12-24
+
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | Lint, types and build (`make qa`, exit 0) | `docs/tasks/evidence/T001/qa/qa.txt` | PASS |
+| 2 | 24 content pages, `404.html` and `uk/index.html`; nothing else but the sitemap | `docs/tasks/evidence/T001/qa/files.txt` | PASS |
+| 3 | Independent check against values typed from the plan and the old menus: titles, `h1`, canonical, reciprocal alternates, sitemap, Open Graph, menu, language switch, 404, `/uk/` | `docs/tasks/evidence/T001/qa/check.txt` (`check.mjs`) | PASS |
+| 4 | 404 has `noindex` and no canonical or alternates | `docs/tasks/evidence/T001/qa/404.txt` | PASS |
+| 5 | A missing label is a type error (label removed in a throwaway copy) | `docs/tasks/evidence/T001/qa/guards.txt` | PASS |
+| 6 | A page missing from the route map fails the build (recorded decision) | `docs/tasks/evidence/T001/qa/guards.txt` | FAIL |
+
+The end-to-end suite (T002) and the styles (T003) do not exist yet: no regression suite was run and no screenshots were taken.
+
+### Blockers
+- **B1**: `frontend/astro.config.mjs:22` — expected, as "Decisions" states: a page outside the route map
+  fails the build. Found: `@astrojs/sitemap` catches anything `serialize` throws, logs it and returns, so
+  the build exits 0 **and writes no sitemap at all**; `make qa` and CI would stay green. Reproduced by adding
+  `src/pages/extra.astro` to a copy: `build exit=0`, no `sitemap-*.xml` (`qa/guards.txt`). Make the build
+  really exit non-zero in that case (a check outside `serialize`, for example in an `astro:build:done`
+  hook), and add the reproduction with its exit code to the evidence.
+
+### Observations
+- `docs/tasks/T001` evidence did not exercise that decision, which is why the claim went unnoticed.
+- There is no skip link before the menu; worth deciding in T003, where the shell is built.
+
+## QA — APPROVED (round 2)
+
+**Date**: 2026-12-24
+
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | B1: a page outside the route map stops the build, at the root and nested (exit 1, "Pages missing from the route map"); control build exits 0 | `docs/tasks/evidence/T001/qa/round2/b1.txt` | PASS |
+| 2 | Lint, types and build (`make qa`, exit 0) | `docs/tasks/evidence/T001/qa/round2/qa.txt` | PASS |
+| 3 | 24 content pages, `404.html`, `uk/index.html` and the sitemap; same file list as round 1 | `docs/tasks/evidence/T001/qa/round2/files.txt` | PASS |
+| 4 | Independent check of heads, reciprocal alternates, sitemap, menus, 404 and `/uk/`: 24 pages, 0 errors | `docs/tasks/evidence/T001/qa/round2/check.txt` | PASS |
+| 5 | 404 has `noindex` and no canonical or alternates | `docs/tasks/evidence/T001/qa/round2/404.txt` | PASS |
+| 6 | A missing label is a type error (exit 1) | `docs/tasks/evidence/T001/qa/round2/guards.txt` | PASS |
+
+The end-to-end suite (T002) and the styles (T003) do not exist yet: no regression suite was run and no screenshots were taken.
+
+### Observations
+- In `round2/guards.txt` the "nested page" case fails on a wrong import in the QA fixture, not on the guard; `b1.txt` has the valid run.
