@@ -12,6 +12,8 @@ make qa       # lint, types and production build
 make help     # every target
 ```
 
+Merging to `main` publishes the site: see [docs/publishing.md](docs/publishing.md).
+
 Conventions are in [CLAUDE.md](CLAUDE.md); plans in [docs/plans](docs/plans).
 
 ## Licence

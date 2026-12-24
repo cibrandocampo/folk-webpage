@@ -59,3 +59,28 @@ jobs:
           name: playwright-report
           path: e2e/artifacts/
           retention-days: 14
+
+  deploy:
+    name: Publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [frontend, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the build the suite has tested
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - uses: actions/deploy-pages@v5
+        id: deployment

@@ -1,6 +1,11 @@
 # Site rebuild
 
-Status: **approved by the user** (2026-12-24); refuted twice, corrected (see Refutation).
+Status: **implemented** (approved by the user on 2026-12-24; refuted twice, corrected: see Refutation). Publishing is
+left to the user: `docs/publishing.md`.
+
+Deviations from the plan, all asked for by the user while building: Spotify's player instead of our own audio files; Vimeo's
+player in the page instead of links; the page-turning effect dropped, the title of each section writes itself; the
+texts corrected and the English rewritten.
 
 ## Context
 
@@ -27,7 +32,7 @@ content, responsive and accessible, hosted on GitHub Pages under the same domain
 | Hosting | GitHub Pages; the user changes the DNS | User's choice |
 | Analytics | None | The old property no longer collects data |
 | Contact QR code | Removed | User's choice |
-| Existing texts | Kept as they are; possible mistakes go to the user in a list | They are the band's |
+| Existing texts | Corrected at the user's request; surnames and the dialect of the lyrics stay | They are the band's |
 | Past members | Short list under the last line-up on the live page | The site becomes the band's archive |
 | Facts from Wikipedia | Interesting facts missing from the old site may be added, in our own words | The band's side created the article; its text is still not copied |
 | Structured data | `MusicGroup` JSON-LD with the domain, Instagram, Spotify and Wikipedia | Ties the name to the domain in search engines |
