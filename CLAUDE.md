@@ -82,6 +82,7 @@ frontend/              Astro site
   src/pages/           routes: Galician at /, Spanish at /es/, English at /en/
   src/layouts/         page shells
   src/styles/          global CSS and design tokens
+e2e/                   Playwright suite against the production build
 dev/                   Dockerfile and docker-compose.yml of the dev environment
 docs/                  plans and tasks
 old/                   the original site; git-ignored, read-only, never published

@@ -6,3 +6,8 @@
 body {
   margin: 0;
 }
+
+nav a {
+  display: inline-block;
+  padding-block: 0.75rem;
+}

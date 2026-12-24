@@ -18,8 +18,13 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+  # A Playwright update comes in two PRs, package and image: join them, the versions must match.
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule:
+      interval: weekly
   - package-ecosystem: docker
-    directory: /dev
+    directories: ["/dev", "/e2e"]
     schedule:
       interval: weekly
   - package-ecosystem: github-actions

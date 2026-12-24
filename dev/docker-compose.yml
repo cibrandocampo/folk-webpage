@@ -9,6 +9,7 @@ services:
     # The image's `node` user is 1000; other hosts (CI) make frontend/ writable for it.
     volumes:
       - ../frontend:/app
+      - ../e2e:/e2e # only for Prettier
       - node-modules:/app/node_modules
     ports:
       - "14321:4321"
