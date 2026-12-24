@@ -1,0 +1,32 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const lang = Astro.currentLocale ?? 'gl';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" hreflang="gl" href={getAbsoluteLocaleUrl('gl')} />
+    <link rel="alternate" hreflang="es" href={getAbsoluteLocaleUrl('es')} />
+    <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en')} />
+    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('gl')} />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

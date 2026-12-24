@@ -1,0 +1,16 @@
+# The original site: reference only. It holds third-party theme code and must never be published.
+/old/
+
+node_modules/
+dist/
+.astro/
+e2e/artifacts/
+docs/tasks/evidence/
+.env
+.claude/settings.local.json
+
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

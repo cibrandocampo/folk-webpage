@@ -1,0 +1,22 @@
+# Development stack, run through the Makefile. Host ports are prefixed with 1.
+name: folk-webpage-dev
+
+services:
+  frontend:
+    build:
+      context: ..
+      dockerfile: dev/Dockerfile
+    # The image's `node` user is 1000; other hosts (CI) make frontend/ writable for it.
+    volumes:
+      - ../frontend:/app
+      - node-modules:/app/node_modules
+    ports:
+      - "14321:4321"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4321/"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  node-modules:
