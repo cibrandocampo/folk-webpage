@@ -11,7 +11,7 @@ Read first: `CLAUDE.md`, the plan, the `frontend-patterns` skill and the matchin
 The site is ready to publish.
 
 ## Step 1 — Structured data
-One `MusicGroup` JSON-LD on the home pages: name, URL, logo, founding year 1999, founding place, genre, and `sameAs` with Instagram and Wikipedia only (Facebook appears only as a link on contact). The four records as `MusicAlbum` on the discography.
+One `MusicGroup` JSON-LD on the home pages: name, URL, logo, founding year 1999, founding place, genre, and `sameAs` with Instagram, Spotify and Wikipedia only (Facebook appears only as a link on contact). The four records as `MusicAlbum` on the discography.
 
 ## Step 2 — Sharing image
 A 1200×630 image with the lake and the logo, made from the site's own assets, and its Open Graph and Twitter tags. Final titles and descriptions for the 24 pages, unique in each language.
@@ -27,7 +27,7 @@ Remove assets, styles and labels nothing uses. Nothing from the theme may be in 
 2. The full end-to-end suite passes three times in a row.
 3. The JSON-LD is valid JSON with the expected fields; titles and descriptions are unique per page.
 4. Lighthouse, mobile, on three pages.
-5. No tracked image or audio file carries camera, serial number, date or location data.
+5. No tracked image carries camera, serial number, date or location data.
 6. No file in the repository is identical to a theme script, style or font.
 7. Screenshots of all pages at 360, 768 and 1280 px, compared with `old/`.
 8. The user reviews the site on a computer and a phone in the local network.

@@ -17,10 +17,10 @@ Markdown per language in an Astro content collection for the texts; a missing tr
 Text and images of the first section, with its video links. Add in our own words, in the three languages: the two founders, Pepe Quintas and Sindo Otero; that the name comes from the Roman camp of Aquis Querquennis; and the demo recorded in May 2001 at Radio Galega's studios in Santiago de Compostela. List the new sentences under `## New texts`.
 
 ## Step 3 — Videos
-The five videos with title and still image, each a plain link to Vimeo. No embeds. Reuse the still images of the old page.
+The five videos with title and still image. Pressing the still replaces it with Vimeo's player (`dnt=1`), one at a time; nothing is requested from Vimeo before that (asked by the user on 2026-12-24; before, plain links). Below each, a link to open it on Vimeo; without JavaScript the still is that link too. Reuse the still images of the old page.
 
 ## Step 4 — Contact
-Name, phone and email from `frontend/src/data/contact.ts` (`tel:` and `mailto:`), and small text links to Instagram, Facebook and Wikipedia from `frontend/src/data/links.ts`. The email in `old/` is out of date: do not use it. No QR code and no social links on any other page.
+Name, phone and email from `frontend/src/data/contact.ts` (`tel:` and `mailto:`), and small text links to Spotify, Instagram, Facebook and Wikipedia from `frontend/src/data/links.ts`. The email in `old/` is out of date: do not use it. No QR code and no social links on any other page (Spotify also goes on the discography and the music page: T008, T011).
 
 ## DoD
 1. Lint, types and build pass.
@@ -29,7 +29,7 @@ Name, phone and email from `frontend/src/data/contact.ts` (`tel:` and `mailto:`)
 4. The old email is nowhere in the build, and social links are only on contact.
 5. Every external link answers.
 6. Screenshots of the three pages at 360, 768 and 1280 px, compared with `old/`.
-7. The user reviews the new sentences and the list of possible mistakes.
+7. The user reviews the new sentences and the list of possible mistakes, and plays the five videos: Vimeo blocks automated browsers, so the tests replace its player with a stub.
 
 ## Evidence
 Files under `docs/tasks/evidence/T005/`.

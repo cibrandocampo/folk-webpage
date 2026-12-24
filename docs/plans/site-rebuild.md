@@ -23,14 +23,14 @@ content, responsive and accessible, hosted on GitHub Pages under the same domain
 | Photos | Use the current ones | The user is asking for the originals |
 | Pages | One per section and language instead of a single page | Shareable, indexable, works without JavaScript |
 | Music | A section of its own to listen to the songs; nothing plays on entering the site | User's choice |
-| Audio | The 14 linked tracks plus two unlinked clips; *A Través do Tempo* stays complete | User's choice |
+| Audio | Spotify's player, loaded only when the visitor asks; no audio files of our own (changed on 2026-12-24; before, 16 own tracks) | User's choice: the 30 tracks are on Spotify, and the site neither stores nor republishes recordings |
 | Hosting | GitHub Pages; the user changes the DNS | User's choice |
 | Analytics | None | The old property no longer collects data |
 | Contact QR code | Removed | User's choice |
 | Existing texts | Kept as they are; possible mistakes go to the user in a list | They are the band's |
 | Past members | Short list under the last line-up on the live page | The site becomes the band's archive |
 | Facts from Wikipedia | Interesting facts missing from the old site may be added, in our own words | The band's side created the article; its text is still not copied |
-| Structured data | `MusicGroup` JSON-LD with the domain, Instagram and Wikipedia | Ties the name to the domain in search engines |
+| Structured data | `MusicGroup` JSON-LD with the domain, Instagram, Spotify and Wikipedia | Ties the name to the domain in search engines |
 
 ### Facts to add from the Wikipedia article
 
@@ -55,7 +55,7 @@ The new sentences are written in the three languages and shown to the user befor
 | Live (members and their photos) | `/en-directo/` | `/es/en-directo/` | `/en/live/` |
 | Gallery (21 photos) | `/galeria/` | `/es/galeria/` | `/en/gallery/` |
 | Discography (4 records, track notes, lyrics) | `/discografia/` | `/es/discografia/` | `/en/discography/` |
-| Music (16 tracks to play) | `/musica/` | `/es/musica/` | `/en/music/` |
+| Music (one Spotify player) | `/musica/` | `/es/musica/` | `/en/music/` |
 | Videos (5) | `/audiovisuais/` | `/es/audiovisuales/` | `/en/videos/` |
 | Contact | `/contacto/` | `/es/contacto/` | `/en/contact/` |
 
@@ -95,16 +95,17 @@ Wide screen                             Phone
 
 ### Content
 
-Texts per language in Markdown; shared data (records, tracks, audio, videos, members) in typed files, so
+Texts per language in Markdown; shared data (records, tracks, videos, members) in typed files, so
 nothing is written three times. Only the assets in use are copied from `old/`, and their
-metadata is removed when copying, because the repository is public too: exiftool for images, ffmpeg for
-audio, both in a container and without re-encoding.
+metadata is removed when copying, because the repository is public too: exiftool for images, in
+a container and without re-encoding.
 Contact details and links are in `frontend/src/data/`; the email in `old/` is out of date.
 Track notes that are in Galician on the Spanish and English pages stay so, marked with `lang="gl"`.
 
-Audio: 14 of the 30 listed tracks have a linked file, and two more 2007 tracks (4 and 9) have an unlinked
-50-second clip that is added. The players are only on the music page; the
-discography links to them. Starting one player pauses the others.
+Music: one Spotify player, on the music page only. It starts with a playlist of the best tracks, and the three
+covers below it switch the same player to a whole record. Nothing loads from Spotify until the visitor presses
+play. Tested without a session: 30 seconds of each track, some 35 requests and two cookies. So the page says
+that full tracks need Spotify, with a link to open them there. The discography links to the music page.
 
 ### Fonts
 
@@ -135,7 +136,7 @@ on the free plan). Then:
 ## Scope
 
 ### Included
-The pages above in three languages, responsive design, audio player, gallery, SEO basics (titles,
+The pages above in three languages, responsive design, Spotify player, gallery, SEO basics (titles,
 descriptions, `hreflang`, sitemap, sharing image), 404, end-to-end tests, deployment.
 
 ### Not included
@@ -192,8 +193,8 @@ First round, 2026-12-24: refuted, 13 objections, all accepted.
 | O3 The rollback restored a dead address | Rollback to the address that answers |
 | O4 Translated slugs break `hreflang` and the sitemap | One route map feeds everything |
 | O5 The transition was not buildable as written | CSS transitions, named squares, early prototype |
-| O6 Not every track has audio | Stated: 14 linked plus 2 recovered |
-| O7 Nothing cleaned the audio metadata | One-off ffmpeg step |
+| O6 Not every track has audio | No longer applies: Spotify has the 30 tracks |
+| O7 Nothing cleaned the audio metadata | No longer applies: no audio files |
 | O8 The title font has no licence | Open font instead |
 | O9 "Never enlarge" contradicted the background | Explicit exception |
 | O10 The phone home would be empty | Menu always open there; popover elsewhere |
