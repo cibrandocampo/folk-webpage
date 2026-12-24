@@ -17,7 +17,7 @@ interface Video {
 }
 
 export const videos: Video[] = [
-  { title: 'Xan das Congostas', id: 79663652, ratio: 640 / 350, still: congostras },
+  { title: 'Xan das Congostras', id: 79663652, ratio: 640 / 350, still: congostras },
   {
     title: 'Unha Noite na Eira do Trigo (en Celanova)',
     id: 79175476,
@@ -31,7 +31,7 @@ export const videos: Video[] = [
     still: quintana,
   },
   {
-    title: '"O Limia. El Rio del Olvido (2008)"',
+    title: '"O Limia. El Río del Olvido (2008)"',
     collaboration: true,
     id: 7211118,
     ratio: 640 / 352,

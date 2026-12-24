@@ -13,9 +13,9 @@ The branch has a draft PR since T001. It stays a draft until the user has review
 | T004 | Transition from the home page to a section | T003 | Completed | Approved |
 | T005 | Presentation, videos and contact | T003 | Completed | Approved |
 | T006 | Live: members and photos | T003 | Completed | Approved |
-| T007 | Gallery | T003 | Pending | — |
-| T008 | Discography | T003 | Pending | — |
-| T011 | Music: listening page | T008 | Pending | — |
+| T007 | Gallery | T003 | Completed | Approved |
+| T008 | Discography | T003 | Completed | Approved |
+| T011 | Music: listening page | T008 | Completed | Approved |
 | T009 | Structured data, sharing image and whole-site review | T004–T007, T011 | Pending | — |
 | T010 | Deploy job and publishing guide | T009 | Pending | — |
 

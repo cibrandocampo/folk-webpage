@@ -44,7 +44,8 @@ for (const { path, language } of pages) {
   test(`${path} shows the menu on a wide screen`, async ({ page }) => {
     await page.goto(path);
     await expect(menuOf(page, language).getByRole('link')).toHaveCount(7);
-    await expect(page.getByRole('button')).toHaveCount(0);
+    const button = page.getByRole('button', { name: buttonNames[language], exact: true });
+    await expect(button).toHaveCount(0);
   });
 }
 

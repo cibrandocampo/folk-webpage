@@ -21,7 +21,8 @@ cannot do it, and every page must be readable without JavaScript.
 
 ## Content
 
-- Texts come from `old/` and are the band's: do not rewrite them. Report mistakes, do not silently fix them.
+- Texts come from `old/` and are the band's, corrected at the user's request (T008), with the English rewritten:
+  do not rewrite them further. Report mistakes, do not silently fix them. Surnames and lyrics' dialect stay.
 - Texts that change by language live apart from data that does not (track lists, Spotify ids, video links).
 - Never invent facts, names or dates about the band.
 

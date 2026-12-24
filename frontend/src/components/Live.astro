@@ -11,6 +11,8 @@ interface Props {
 const { language } = Astro.props;
 const { pastMembersTitle } = ui[language].live;
 const nameOf = (instrument: Instrument) => instruments[instrument][language];
+const captionOf = (name: string | Record<Language, string>) =>
+  typeof name === 'string' ? name : name[language];
 ---
 
 <ul class="pictures members">
@@ -31,8 +33,8 @@ const nameOf = (instrument: Instrument) => instruments[instrument][language];
   {livePhotos.map(({ name, photo, playing }) => (
     <li>
       <figure>
-        <Image src={photo} alt={`${name}: ${playing.map(nameOf).join(', ')}`} />
-        <figcaption>{name}</figcaption>
+        <Image src={photo} alt={`${captionOf(name)}: ${playing.map(nameOf).join(', ')}`} />
+        <figcaption>{captionOf(name)}</figcaption>
       </figure>
     </li>
   ))}

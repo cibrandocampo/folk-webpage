@@ -42,3 +42,61 @@ Files under `docs/tasks/evidence/T011/`.
 |------|--------|
 | music page and player component | create |
 | `e2e/tests/` | edit |
+
+## Implementation evidence
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | `make qa` | `qa.txt` | exit 0 |
+| 2 | Suite × 3 | `e2e.txt` | see file |
+| 3 | Nothing asked of Spotify before; one frame; choices; addresses with `#`; no JavaScript | `e2e.txt`, `mutations.txt` | PASS |
+| 4 | The real player in the four choices | `spotify.txt` | tracks listed and sound downloaded in the four |
+| 5 | Screenshots before and after | `*.png` | PASS |
+
+### Decisions
+- The button says "Open the player": Spotify's own play button has to be pressed afterwards. Avoiding it needs Spotify's script on the page.
+- `menu.spec.js` looked for no button at all on wide screens; now, for no menu button.
+
+## QA — RETURNED (round 1)
+
+**Date**: 2026-12-24
+
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | `make qa` | `docs/tasks/evidence/T011/qa/qa.txt` | PASS |
+| 2 | `make e2e` × 3: 299 passed each time, none skipped | `docs/tasks/evidence/T011/qa/e2e.txt` | PASS |
+| 3 | The real player in the four choices: no request before opening; 6, 9, 10 and 11 tracks listed; pressing play turns the button to pause and downloads audio | `docs/tasks/evidence/T011/qa/real.txt`, `shots/real-*.png` | PASS |
+| 4 | Addresses with `#`, keyboard, focus, one player, choice in view, no steps added to the history, in Chromium, Firefox and WebKit at 360 px | `docs/tasks/evidence/T011/qa/probe.txt` | PASS |
+| 5 | 8 widths from 320 to 1920 px: no overflow, covers 200 px at most, targets of 44 px | `docs/tasks/evidence/T011/qa/probe.txt` | PASS |
+| 6 | Look at 360, 768 and 1280 px | `docs/tasks/evidence/T011/qa/shots/` | PASS |
+| 7 | The change in `menu.spec.js`: it still looks for the menu button by its name | `git diff` | PASS |
+| 8 | The tests detect faults: 4 of 8 | `docs/tasks/evidence/T011/qa/mutations.txt` | FAIL (B1) |
+
+### Blockers
+- **B1**: `e2e/tests/music.spec.js` — four behaviours of `frontend/src/components/Music.astro` work but have no test; removing each one leaves the suite at 299 passed:
+  - the `hashchange` listener (the address changes while on the page);
+  - the ctrl, cmd or shift check (opens Spotify in another tab instead of choosing);
+  - `scrollIntoView` (on a phone, choosing brings the player into view);
+  - `if (changed)` (choosing the current record again does not restart it).
+
+  Expected: a test that fails without each, or the behaviour removed if it is not needed.
+
+### Observations
+- `docs/tasks/evidence/T011/spotify.txt` ends in a timeout on the best tracks, so it shows three choices, not four as the table says. `qa/real.txt` has the four.
+- For the user: Spotify shows the playlist with their own name as its author and the band's name without its accent. Both are changed in Spotify, not here.
+
+### Fix after round 1
+- B1: the `hashchange` listener is gone, since no link of the site needs it; the other three behaviours have a test each.
+- `spotify.txt`: the playlist did not load once within 30 s; repeated four times, it always did.
+
+## QA — APPROVED (round 2)
+
+**Date**: 2026-12-24
+
+Only what changed since round 1 was checked again.
+
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | B1: the suite fails without the modifier check, without `scrollIntoView` and when the current choice restarts | `docs/tasks/evidence/T011/qa/round2/mutations.txt` | PASS |
+| 2 | B1: the `hashchange` listener is gone; arriving with `#2013`, `#2007` or `#2003` still chooses the record | `docs/tasks/evidence/T011/qa/round2/e2e.txt` | PASS |
+| 3 | `make qa` | `docs/tasks/evidence/T011/qa/round2/qa.txt` | PASS |
+| 4 | `make e2e` × 3: 303 passed each time, none skipped (shared with T008) | `docs/tasks/evidence/T011/qa/round2/e2e.txt` | PASS |

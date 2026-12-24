@@ -129,10 +129,10 @@ const lineUp = {
   },
   '/en/live/': {
     members: [
-      ['Juan Seara', 'Flute', 'Whistles', 'Galician Bagpipe', 'Accordion', 'Vocals'],
+      ['Juan Seara', 'Flute', 'Whistles', 'Galician bagpipe', 'Accordion', 'Vocals'],
       ['Sindo Otero', 'Guitar', 'Vocals'],
       ['David Cid', 'Bass'],
-      ['Adrián Rodríguez', 'Drumps', 'Percussion'], // as on the old site; the user decides
+      ['Adrián Rodríguez', 'Drums', 'Percussion'],
       ['José M. López', 'Clarinet', 'Saxophone'],
       ['Pablo Camarero', 'Violin'],
     ],
@@ -176,3 +176,101 @@ for (const path of versions('/en-directo/')) {
     }
   });
 }
+
+const tracks = [
+  ['Fiestra', 'Fiestra sobre a cidade', 9],
+  [undefined, undefined, 0],
+  ['No Río do Esquecemento', 'Volta da Feira', 10],
+  ['No Ar', 'Limialba', 11],
+];
+const discography = {
+  '/discografia/': {
+    music: '/musica/',
+    listen: 'Escoitar',
+    folded: ['Temas', 'Letras', 'Letras', 'Letras'],
+    words: [
+      ['Selo: Phonos', 'Colaboran: Uxía', 'Din que se unha'],
+      ['Varios artistas', 'Selo: Keltia Musique'],
+      ['Selo: Zouma Records', 'Mirar ó pasado'],
+      ['Colaboran: Sabela Dacal', 'No Val do Limia'],
+    ],
+    credit: 'Letra e música: Sindo Otero',
+  },
+  '/es/discografia/': {
+    music: '/es/musica/',
+    listen: 'Escuchar',
+    folded: ['Temas', 'Letras', 'Letras', 'Letras'],
+    words: [
+      ['Sello: Phonos', 'Colaboran: Uxía', 'Dicen que si una'],
+      ['Varios artistas', 'Sello: Keltia Musique'],
+      ['Sello: Zouma Records', 'Mirar al pasado'],
+      ['Colaboran: Sabela Dacal', 'En el valle del río'],
+    ],
+    credit: 'Letra y música: Sindo Otero',
+  },
+  '/en/discography/': {
+    music: '/en/music/',
+    listen: 'Listen',
+    folded: ['About the tracks', 'Lyrics', 'Lyrics', 'Lyrics'],
+    words: [
+      ['Label: Phonos', 'Guest musicians: Uxía', 'They say that if'],
+      ['Various artists', 'Label: Keltia Musique'],
+      ['Label: Zouma Records', 'To look at the past'],
+      ['Guest musicians: Sabela Dacal', 'In the valley of the Limia'],
+    ],
+    credit: 'Lyrics and music: Sindo Otero',
+  },
+};
+for (const [path, { music, listen, folded, words, credit }] of Object.entries(discography)) {
+  test(`${path} holds the records, in its language, and leads to the music page`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const records = page.locator('article');
+    await expect(records).toHaveCount(4);
+    for (const [index, [first, last, count]] of tracks.entries()) {
+      const shown = records.nth(index).locator(':scope > ol > li');
+      await expect(shown).toHaveCount(count);
+      if (count) await expect(shown.first()).toHaveText(first);
+      if (count) await expect(shown.last()).toHaveText(last);
+      for (const word of words[index]) await expect(records.nth(index)).toContainText(word);
+    }
+    await expect(page.locator('.listen')).toHaveText([listen, listen, listen]);
+    await expect(page.locator('summary')).toHaveText(folded);
+    await expect(page.locator('.notes strong').nth(1)).toHaveText(`Bande (${credit})`);
+    expect(await hrefs(page.locator('.listen'))).toEqual(
+      ['2013', '2007', '2003'].map((year) => `${music}#${year}`),
+    );
+    await expect(page.locator('audio, iframe')).toHaveCount(0);
+  });
+
+  test(`${path}: notes and lyrics open when asked, and are marked as Galician`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(page.locator('details')).toHaveCount(4);
+    const verse = page.getByText('Vexo Bande, vexo Bande').last();
+    await expect(verse).toBeHidden();
+    for (const summary of await page.locator('summary').all()) await summary.click();
+    await expect(verse).toBeVisible();
+    await expect(page.locator('details section')).toHaveCount(5);
+    await expect(page.locator('.notes li')).toHaveCount(9);
+    // Every verse on its own line.
+    const verses = await page
+      .locator('details section em')
+      .evaluateAll((all) => all.map((lyric) => lyric.innerText.split('\n').filter(Boolean).length));
+    expect(verses).toEqual([11, 32, 23, 40, 10]);
+    expect(await verse.evaluate((element) => element.closest('[lang]').lang)).toBe('gl');
+  });
+}
+
+test('the covers are never larger than their files', async ({ page }) => {
+  for (const width of [360, 768, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/discografia/');
+    const widths = await page
+      .locator('.cover img')
+      .evaluateAll((all) => all.map((image) => image.getBoundingClientRect().width));
+    expect(Math.max(...widths)).toBeLessThanOrEqual(200);
+  }
+});

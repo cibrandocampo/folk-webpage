@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import { intros } from '../data/intros';
+import { links } from '../data/links';
+import { records } from '../data/records';
+import { lyrics, notes2013 } from '../data/words';
+import { pathOf, type Language } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const text = ui[language].discography;
+---
+
+<p>
+  {text.onSpotify}{' '}
+  <a class="inline" href={links.spotify}>
+    {text.profile}
+  </a>
+</p>
+<ul class="index">
+  {records.map(({ year, title }) => (
+    <li>
+      <a href={`#${year}`}>
+        {year} <span lang="gl">{title}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+{records.map(({ year, title, various, label, cover, tracks, guests, spotify }) => (
+  <article id={`${year}`}>
+    <h2>
+      <span lang={various ? 'fr' : 'gl'}>{title}</span>
+      {various ? ` - ${text.various} (${year})` : ` [${year}]`}
+    </h2>
+    <div class="cover">
+      <Image src={cover} alt={`${text.coverOf} ${title}`} />
+      {spotify && (
+        <a
+          class="listen"
+          href={`${pathOf('music', language)}#${year}`}
+          aria-label={`${text.listen}: ${title}`}
+        >
+          {text.listen}
+        </a>
+      )}
+    </div>
+    {various && <p lang="fr">{various.note}</p>}
+    {tracks.length > 0 && (
+      <ol lang="gl">
+        {tracks.map((track) => (
+          <li>{track}</li>
+        ))}
+      </ol>
+    )}
+    <p class="credits">
+      {text.label}: {label}
+      {guests.length > 0 && (
+        <>
+          <br />
+          {text.guests}: {guests.join(', ')}
+        </>
+      )}
+    </p>
+    {intros[year] && <p class="verses clear">{intros[year][language]}</p>}
+    {year === 2013 && (
+      <details>
+        <summary>
+          <h3>{text.notes}</h3>
+        </summary>
+        <ol class="notes">
+          {notes2013.map(({ title, credit, text }) => (
+            <li>
+              <strong>
+                <span lang="gl">{title}</span> ({credit[language]})
+              </strong>
+              <p class="verses" lang="gl">
+                {text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )}
+    {lyrics.some(({ record }) => record === year) && (
+      <details>
+        <summary>
+          <h3>{text.lyrics}</h3>
+        </summary>
+        <div lang="gl">
+          {lyrics
+            .filter(({ record }) => record === year)
+            .map(({ title, credit, text }) => (
+              <section>
+                <h4>{title}</h4>
+                <p class="verses">{credit}</p>
+                <p class="verses">
+                  <em>{text}</em>
+                </p>
+              </section>
+            ))}
+        </div>
+      </details>
+    )}
+  </article>
+))}
+
+<style>
+  .inline,
+  .index a {
+    display: inline-block;
+    padding-block: 0.625rem;
+  }
+
+  .index {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  article {
+    display: flow-root; /* holds its cover */
+    margin-block-start: 2rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  article h2 {
+    margin-block: 0 1rem;
+  }
+
+  .cover {
+    float: right;
+    width: min(200px, 45%);
+    margin: 0 0 1rem 1.25rem;
+  }
+
+  .cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .listen {
+    display: block;
+    box-sizing: border-box;
+    padding: 0.6875rem 0.5rem;
+    background: #000;
+    color: #fff;
+    font-size: 0.875rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .listen:hover {
+    background: #333;
+  }
+
+  ol {
+    padding-inline-start: 1.5rem;
+  }
+
+  .credits {
+    font-size: 0.875rem;
+  }
+
+  .clear,
+  details {
+    clear: both;
+  }
+
+  .verses {
+    white-space: pre-line;
+  }
+
+  summary {
+    padding-block: 0.625rem;
+    cursor: pointer;
+  }
+
+  summary h3 {
+    display: inline;
+    font-size: 1.25rem;
+  }
+
+  h4 {
+    margin-block: 1.5rem 0;
+    color: var(--heading);
+  }
+
+  h4 + p {
+    margin-block-start: 0;
+    font-size: 0.875rem;
+  }
+
+  .notes p {
+    margin-block-start: 0.25rem;
+  }
+
+  @media (width >= 48rem) {
+    section .verses:last-child {
+      columns: 2;
+      column-gap: 2rem;
+    }
+  }
+</style>

@@ -24,6 +24,28 @@ interface Labels {
   sections: Record<Section, string>;
   descriptions: Record<Section, string>;
   live: { pastMembersTitle: string };
+  gallery: { previous: string; next: string; close: string };
+  discography: {
+    onSpotify: string;
+    profile: string;
+    coverOf: string;
+    listen: string;
+    label: string;
+    guests: string;
+    various: string;
+    notes: string;
+    lyrics: string;
+  };
+  music: {
+    intro: string;
+    player: string;
+    load: string;
+    note: string;
+    open: string;
+    choose: string;
+    best: string;
+    all: string;
+  };
   videos: { collaborationIn: string; play: string; watch: string };
   contact: { intro: string; phone: string; email: string; elsewhere: string };
   notFound: { title: string; message: string; home: string };
@@ -56,9 +78,31 @@ export const ui: Record<Language, Labels> = {
       contact: 'Teléfono, correo electrónico e redes sociais de Kérkennai.',
     },
     live: { pastMembersTitle: 'Antigos compoñentes' },
+    gallery: { previous: 'Anterior', next: 'Seguinte', close: 'Pechar' },
+    discography: {
+      onSpotify: 'Toda a discografía está en Spotify.',
+      profile: 'Ir ao perfil',
+      coverOf: 'Portada de',
+      listen: 'Escoitar',
+      label: 'Selo',
+      guests: 'Colaboran',
+      various: 'Varios artistas',
+      notes: 'Temas',
+      lyrics: 'Letras',
+    },
+    music: {
+      intro: 'Toda a música do grupo está en Spotify. Escóitaa aquí mesmo.',
+      player: 'Reprodutor de Spotify',
+      load: 'Abrir o reprodutor',
+      note: 'O reprodutor é de Spotify: ao abrilo cárganse as súas cookies. Sen iniciar sesión en Spotify soan 30 segundos de cada tema.',
+      open: 'Abrir en Spotify',
+      choose: 'Escolle que escoitar',
+      best: 'Os mellores temas',
+      all: 'Ver o perfil completo en Spotify',
+    },
     videos: { collaborationIn: 'Colaboración en', play: 'Reproducir', watch: 'Ver en Vimeo' },
     contact: {
-      intro: 'Poden porse en contacto connosco, dalgunha das seguintes formas:',
+      intro: 'Poden poñerse en contacto connosco dalgunha das seguintes formas:',
       phone: 'Por teléfono:',
       email: 'Por email:',
       elsewhere: 'Noutros sitios',
@@ -95,9 +139,31 @@ export const ui: Record<Language, Labels> = {
       contact: 'Teléfono, correo electrónico y redes sociales de Kérkennai.',
     },
     live: { pastMembersTitle: 'Antiguos componentes' },
+    gallery: { previous: 'Anterior', next: 'Siguiente', close: 'Cerrar' },
+    discography: {
+      onSpotify: 'Toda la discografía está en Spotify.',
+      profile: 'Ir al perfil',
+      coverOf: 'Portada de',
+      listen: 'Escuchar',
+      label: 'Sello',
+      guests: 'Colaboran',
+      various: 'Varios artistas',
+      notes: 'Temas',
+      lyrics: 'Letras',
+    },
+    music: {
+      intro: 'Toda la música del grupo está en Spotify. Escúchala aquí mismo.',
+      player: 'Reproductor de Spotify',
+      load: 'Abrir el reproductor',
+      note: 'El reproductor es de Spotify: al abrirlo se cargan sus cookies. Sin iniciar sesión en Spotify suenan 30 segundos de cada tema.',
+      open: 'Abrir en Spotify',
+      choose: 'Elige qué escuchar',
+      best: 'Los mejores temas',
+      all: 'Ver el perfil completo en Spotify',
+    },
     videos: { collaborationIn: 'Colaboración en', play: 'Reproducir', watch: 'Ver en Vimeo' },
     contact: {
-      intro: 'Pueden ponerse en contacto con nosotros, de alguna de las siguientes formas:',
+      intro: 'Pueden ponerse en contacto con nosotros de alguna de las siguientes formas:',
       phone: 'Por teléfono:',
       email: 'Por email:',
       elsewhere: 'En otros sitios',
@@ -115,12 +181,12 @@ export const ui: Record<Language, Labels> = {
     languageMenu: 'Language',
     sections: {
       home: 'Home',
-      about: 'Presentation',
-      live: 'On the Stage',
+      about: 'About us',
+      live: 'Live',
       gallery: 'Gallery',
       discography: 'Discography',
       music: 'Music',
-      videos: 'Audiovisual',
+      videos: 'Videos',
       contact: 'Contact',
     },
     descriptions: {
@@ -134,10 +200,32 @@ export const ui: Record<Language, Labels> = {
       contact: 'Kérkennai’s phone, email and social networks.',
     },
     live: { pastMembersTitle: 'Past members' },
-    videos: { collaborationIn: 'Collaboration in', play: 'Play', watch: 'Watch on Vimeo' },
+    gallery: { previous: 'Previous', next: 'Next', close: 'Close' },
+    discography: {
+      onSpotify: 'The whole discography is on Spotify.',
+      profile: 'Go to the profile',
+      coverOf: 'Cover of',
+      listen: 'Listen',
+      label: 'Label',
+      guests: 'Guest musicians',
+      various: 'Various artists',
+      notes: 'About the tracks',
+      lyrics: 'Lyrics',
+    },
+    music: {
+      intro: 'All the band’s music is on Spotify. Listen to it right here.',
+      player: 'Spotify player',
+      load: 'Open the player',
+      note: 'The player belongs to Spotify: opening it loads its cookies. Without a Spotify session, 30 seconds of each track are played.',
+      open: 'Open in Spotify',
+      choose: 'Choose what to listen to',
+      best: 'The best tracks',
+      all: 'See the full profile on Spotify',
+    },
+    videos: { collaborationIn: 'Contribution to', play: 'Play', watch: 'Watch on Vimeo' },
     contact: {
       intro: 'You can contact us in any of these ways:',
-      phone: 'By telephone:',
+      phone: 'By phone:',
       email: 'By email:',
       elsewhere: 'Elsewhere',
     },

@@ -53,3 +53,71 @@ Files under `docs/tasks/evidence/T008/`.
 | `frontend/src/data/records.ts` | create |
 | `frontend/src/content/`, page, components and covers in `frontend/src/assets/` | create / edit |
 | `e2e/tests/` | edit |
+
+## Text corrections
+On 2026-12-24 the user asked to correct the mistakes in Galician and Spanish and to rewrite the English on the whole site, so nothing is left listed as a possible mistake. "Congostras" is right (the character is documented: https://galiciaencantada.com/lenda.asp?cat=9&id=136). Surnames stay as they are ("Gonzáles").
+- Lyrics: only accents and clear misprints. Dialect and spoken forms stay ("eiquí", "soio", "pra", "i eu").
+- English: presentation, record texts, menu names ("About us", "Live", "Videos"), instruments and labels.
+- Before the corrections, every line of the three old pages was in the new ones (`text-diff.txt`).
+
+## Implementation evidence
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | `make qa` | `qa.txt` | exit 0 |
+| 2 | Suite × 3 | `e2e.txt` | see file |
+| 3 | Tracks, texts, labels and links per language | `e2e.txt`, `mutations.txt` | PASS |
+| 4 | Lines of the old pages against the build | `text-diff.txt` | nothing missing; then corrected |
+| 5 | Screenshots | `*.png` | PASS |
+| 6 | The user on names and mistakes | above | answered |
+
+### Decisions
+- Lyrics go with the record they belong to, not all at the end.
+- The covers float beside the tracks, at 200 px at most.
+
+## QA — RETURNED (round 1)
+
+**Date**: 2026-12-24
+
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | `make qa` | `docs/tasks/evidence/T008/qa/qa.txt` | PASS |
+| 2 | `make e2e` × 3: 299 passed each time, none skipped | `docs/tasks/evidence/T008/qa/e2e.txt` | PASS |
+| 3 | Track lists, notes, lyrics and record texts against `old/`, word by word, in the three languages: no line, name, date or track lost; the English keeps the facts | `docs/tasks/evidence/T008/qa/words.txt` | PASS |
+| 4 | Presentation, videos and contact after the corrections: same links, pictures and facts | `docs/tasks/evidence/T008/qa/about-videos-contact.txt`, `git diff` | PASS |
+| 5 | Lyrics changed only in accents and clear misprints | `docs/tasks/evidence/T008/qa/words.txt` | FAIL (B1) |
+| 6 | No mistakes left in the three languages | read in full | FAIL (B2) |
+| 7 | Covers: same pixels as `old/`, 200 px at most, no metadata | `docs/tasks/evidence/T008/qa/covers.txt`, `probe.txt` | PASS |
+| 8 | All 24 pages at 8 widths from 320 to 1920 px, everything unfolded: no overflow, one `h1` | `docs/tasks/evidence/T008/qa/probe.txt` | PASS |
+| 9 | Index and unfolding by mouse and keyboard, in Chromium, Firefox and WebKit | `docs/tasks/evidence/T008/qa/probe.txt` | PASS |
+| 10 | No own audio in the build; Spotify named only on contact, discography and music | build searched with `grep` | PASS |
+| 11 | Look, next to `old/` | `docs/tasks/evidence/T008/qa/shots/sheet.png`, `disc-1280.png` | PASS |
+| 12 | The tests detect faults: 1 of 4 | `docs/tasks/evidence/T008/qa/mutations.txt` | FAIL (B3) |
+
+### Blockers
+- **B1**: `frontend/src/data/words.ts`, "A Través do Tempo" — "ate eiqui" and "ate outro confin" became "ata eiquí" and "ata outro confín". That is another word, not an accent: the accent alone gives "até", also correct in Galician. Expected by the rule above: "até eiquí", "até outro confín", unless the user prefers "ata".
+- **B2**: mistakes left, which the user asked to correct:
+  - gl, `content/about/gl.md`: "Mais recentemente" → "Máis recentemente"; "inesquencible" → "inesquecible".
+  - gl, `data/words.ts`, note 8: "Un dos mais afamados" → "máis" (the same word was corrected in "Valse da Roseira").
+  - es, `content/about/es.md`: "Es en este entorno natural, donde se forma" → without the comma.
+  - en, `content/about/en.md`: "One of those early Celtic peoples were the Querquerni" → "was".
+- **B3**: `e2e/tests/content.spec.js` — two requirements of Step 2 have no test. Covers wider than 200 px, and verses run together without their line breaks, both leave the suite at 299 passed. Expected: a check that fails with each.
+
+### Observations
+- Two lines removed from the lyrics are not detected either; the lyrics are complete today (row 3).
+
+### Fix after round 1
+- B1: "até", as sung. B2: corrected. B3: tests for the width of the covers and for the number of lines of each lyric.
+
+## QA — APPROVED (round 2)
+
+**Date**: 2026-12-24
+
+Only what changed since round 1 was checked again.
+
+| # | Check | Evidence | Result |
+|---|-------|----------|--------|
+| 1 | B1: "até" in the lyrics; against `old/` they now change only in accents and clear misprints | `docs/tasks/evidence/T008/qa/round2/words.txt` | PASS |
+| 2 | B2: the five mistakes corrected, and no other text changed | `git diff`, `docs/tasks/evidence/T008/qa/round2/words.txt` | PASS |
+| 3 | B3: the suite fails with covers enlarged, with verses run together and with one line of lyrics lost | `docs/tasks/evidence/T008/qa/round2/mutations.txt` | PASS |
+| 4 | `make qa` | `docs/tasks/evidence/T008/qa/round2/qa.txt` | PASS |
+| 5 | `make e2e` × 3: 303 passed each time, none skipped | `docs/tasks/evidence/T008/qa/round2/e2e.txt` | PASS |
