@@ -23,6 +23,7 @@ interface Labels {
   /** Name of each section, in the menu and as the page's `h1`. */
   sections: Record<Section, string>;
   descriptions: Record<Section, string>;
+  live: { pastMembersTitle: string };
   videos: { collaborationIn: string; play: string; watch: string };
   contact: { intro: string; phone: string; email: string; elsewhere: string };
   notFound: { title: string; message: string; home: string };
@@ -54,6 +55,7 @@ export const ui: Record<Language, Labels> = {
       videos: 'Vídeos de Kérkennai e colaboracións en curtametraxes e documentais.',
       contact: 'Teléfono, correo electrónico e redes sociais de Kérkennai.',
     },
+    live: { pastMembersTitle: 'Antigos compoñentes' },
     videos: { collaborationIn: 'Colaboración en', play: 'Reproducir', watch: 'Ver en Vimeo' },
     contact: {
       intro: 'Poden porse en contacto connosco, dalgunha das seguintes formas:',
@@ -92,6 +94,7 @@ export const ui: Record<Language, Labels> = {
       videos: 'Vídeos de Kérkennai y colaboraciones en cortometrajes y documentales.',
       contact: 'Teléfono, correo electrónico y redes sociales de Kérkennai.',
     },
+    live: { pastMembersTitle: 'Antiguos componentes' },
     videos: { collaborationIn: 'Colaboración en', play: 'Reproducir', watch: 'Ver en Vimeo' },
     contact: {
       intro: 'Pueden ponerse en contacto con nosotros, de alguna de las siguientes formas:',
@@ -130,6 +133,7 @@ export const ui: Record<Language, Labels> = {
       videos: 'Videos by Kérkennai and their work for short films and documentaries.',
       contact: 'Kérkennai’s phone, email and social networks.',
     },
+    live: { pastMembersTitle: 'Past members' },
     videos: { collaborationIn: 'Collaboration in', play: 'Play', watch: 'Watch on Vimeo' },
     contact: {
       intro: 'You can contact us in any of these ways:',

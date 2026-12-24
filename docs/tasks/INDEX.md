@@ -12,7 +12,7 @@ The branch has a draft PR since T001. It stays a draft until the user has review
 | T003 | Look: background, panel, menu, fonts and home | T002 | Completed | Approved |
 | T004 | Transition from the home page to a section | T003 | Completed | Approved |
 | T005 | Presentation, videos and contact | T003 | Completed | Approved |
-| T006 | Live: members and photos | T003 | Pending | — |
+| T006 | Live: members and photos | T003 | Completed | Approved |
 | T007 | Gallery | T003 | Pending | — |
 | T008 | Discography | T003 | Pending | — |
 | T011 | Music: listening page | T008 | Pending | — |

@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import { instruments, livePhotos, members, pastMembers, type Instrument } from '../data/members';
+import type { Language } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { pastMembersTitle } = ui[language].live;
+const nameOf = (instrument: Instrument) => instruments[instrument][language];
+---
+
+<ul class="pictures members">
+  {members.map(({ name, photo, playing, plays }) => (
+    <li>
+      <Image src={photo} alt={`${name}: ${playing.map(nameOf).join(', ')}`} />
+      <h2>{name}</h2>
+      <ul>
+        {plays.map((instrument) => (
+          <li>{nameOf(instrument)}</li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ul>
+
+<ul class="pictures photos">
+  {livePhotos.map(({ name, photo, playing }) => (
+    <li>
+      <figure>
+        <Image src={photo} alt={`${name}: ${playing.map(nameOf).join(', ')}`} />
+        <figcaption>{name}</figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<h2 class="past-title">{pastMembersTitle}</h2>
+<ul class="past">
+  {pastMembers.map(({ name, plays }) => (
+    <li>
+      <strong>{name}</strong>:{' '}
+      {plays.map((instrument) => nameOf(instrument).toLowerCase()).join(', ')}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul,
+  figure {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pictures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+    margin-block-end: 2.5rem;
+    font-size: 0.875rem;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+  }
+
+  .pictures h2,
+  figcaption {
+    margin: 0.5rem 0 0.25rem;
+    color: var(--heading);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  /* Six pictures: two rows of three. */
+  @media (width >= 30rem) {
+    .pictures {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .past-title {
+    margin-block: 0 0.75rem;
+  }
+</style>
