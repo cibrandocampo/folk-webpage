@@ -1,4 +1,7 @@
 ---
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Videos from '../components/Videos.astro';
 import { pages } from '../i18n/routes';
 import Home from '../layouts/Home.astro';
 import Page from '../layouts/Page.astro';
@@ -13,4 +16,12 @@ export function getStaticPaths() {
 const { section, language } = Astro.props;
 ---
 
-{section === 'home' ? <Home {language} /> : <Page {section} {language} />}
+{section === 'home' ? (
+  <Home {language} />
+) : (
+  <Page {section} {language}>
+    {section === 'about' && <About {language} />}
+    {section === 'videos' && <Videos {language} />}
+    {section === 'contact' && <Contact {language} />}
+  </Page>
+)}

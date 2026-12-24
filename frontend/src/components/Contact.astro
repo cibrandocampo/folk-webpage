@@ -1,0 +1,63 @@
+---
+import { contact } from '../data/contact';
+import { links } from '../data/links';
+import type { Language } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  language: Language;
+}
+
+const { intro, phone, email, elsewhere } = ui[Astro.props.language].contact;
+const networks = [
+  ['Spotify', links.spotify],
+  ['Instagram', links.instagram],
+  ['Facebook', links.facebook],
+  ['Wikipedia', links.wikipedia],
+];
+---
+
+<p>{intro}</p>
+<p>
+  {phone}{' '}
+  <a class="direct" href={`tel:${contact.phone}`}>
+    {contact.name} - {contact.phoneLabel}
+  </a>
+  <br />
+  {email}{' '}
+  <a class="direct" href={`mailto:${contact.email}`}>
+    {contact.email}
+  </a>
+</p>
+<nav aria-label={elsewhere}>
+  <ul>
+    {networks.map(([name, url]) => (
+      <li>
+        <a href={url}>{name}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .direct {
+    display: inline-block;
+    padding-block: 0.625rem;
+    font-weight: 700;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    padding-block: 0.75rem;
+    font-size: 0.875rem;
+  }
+</style>

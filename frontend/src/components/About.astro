@@ -1,0 +1,31 @@
+---
+import { getEntry, render } from 'astro:content';
+import type { Language } from '../i18n/routes';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const entry = await getEntry('about', language);
+if (!entry) throw new Error(`The presentation has no text in "${language}".`);
+const { Content } = await render(entry);
+---
+
+<div class="about">
+  <Content />
+</div>
+
+<style>
+  .about :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .about :global(p:last-child) {
+    color: #000;
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import { videos } from '../data/videos';
+import type { Language } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  language: Language;
+}
+
+const { collaborationIn, play, watch } = ui[Astro.props.language].videos;
+---
+
+{videos.map(({ title, collaboration, id, ratio, still }) => (
+  <article>
+    <h2 id={`video-${id}`}>
+      {collaboration && collaborationIn} <span lang="gl">{title}</span>
+    </h2>
+    <a
+      class:list={['still', { poster: collaboration }]}
+      href={`https://vimeo.com/${id}`}
+      data-video={id}
+      data-title={title}
+      style={`--ratio: ${ratio}`}
+      aria-describedby={`video-${id}`}
+    >
+      <Image src={still} alt={play} />
+    </a>
+    <a class="watch" href={`https://vimeo.com/${id}`} aria-describedby={`video-${id}`}>
+      {watch}
+    </a>
+  </article>
+))}
+
+<script>
+  // The still becomes Vimeo's player when pressed: nothing is requested from Vimeo before that.
+  // Without JavaScript, the still is a link to the video.
+  let playing: { still: HTMLElement; player: HTMLElement } | undefined;
+
+  for (const still of document.querySelectorAll<HTMLAnchorElement>('a[data-video]')) {
+    still.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      playing?.player.replaceWith(playing.still); // one video at a time
+      const player = document.createElement('iframe');
+      player.src = `https://player.vimeo.com/video/${still.dataset.video}?autoplay=1&dnt=1`;
+      player.title = still.dataset.title!;
+      player.allow = 'autoplay; fullscreen; picture-in-picture';
+      player.style.cssText = `aspect-ratio: ${still.style.getPropertyValue('--ratio')}`;
+      still.replaceWith(player);
+      player.focus();
+      playing = { still, player };
+    });
+  }
+</script>
+
+<style>
+  article + article {
+    margin-block-start: 2.5rem;
+  }
+
+  .still {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* The band's own stills already have a play button drawn on them; the film posters do not. */
+  .poster::before,
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 5.5rem;
+    height: 5.5rem;
+    margin: auto;
+  }
+
+  .poster::before {
+    box-sizing: border-box;
+    border: 0.625rem solid #ddd;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  .poster::after {
+    background: #ddd;
+    clip-path: polygon(38% 30%, 38% 70%, 72% 50%);
+  }
+
+  article :global(iframe) {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #000;
+  }
+
+  .watch {
+    display: block;
+    width: fit-content;
+    padding-block: 0.625rem;
+  }
+</style>
