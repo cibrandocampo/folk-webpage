@@ -4,6 +4,9 @@ const sitemap = readFileSync('/dist/sitemap-0.xml', 'utf8');
 // Only the paths: the sitemap's URLs carry the real domain, which must never be tested from here.
 const pathOf = (url) => new URL(url).pathname;
 
+/** The real domain, only to compare addresses written in the pages. */
+export const origin = new URL(sitemap.match(/<loc>(.*?)<\/loc>/)[1]).origin;
+
 /** Every page of the build: its path, its language and the path of its version in each language. */
 export const pages = [...sitemap.matchAll(/<url>(.*?)<\/url>/gs)].map(([, entry]) => {
   const path = pathOf(entry.match(/<loc>(.*?)<\/loc>/)[1]);

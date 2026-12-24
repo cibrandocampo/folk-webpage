@@ -16,8 +16,8 @@ The branch has a draft PR since T001. It stays a draft until the user has review
 | T007 | Gallery | T003 | Completed | Approved |
 | T008 | Discography | T003 | Completed | Approved |
 | T011 | Music: listening page | T008 | Completed | Approved |
-| T009 | Structured data, sharing image and whole-site review | T004–T007, T011 | Pending | — |
-| T010 | Deploy job and publishing guide | T009 | Pending | — |
+| T009 | Structured data, sharing image and whole-site review | T004–T007, T011 | Completed | Approved |
+| T010 | Deploy job and publishing guide | T009 | Completed | Approved |
 
 Status: `Pending` → `In progress` → `Completed`. QA: `—` → `Approved` / `Returned (B1…)`.
 

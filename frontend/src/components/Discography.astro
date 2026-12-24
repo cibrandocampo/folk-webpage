@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { intros } from '../data/intros';
 import { links } from '../data/links';
 import { records } from '../data/records';
+import { recordsData } from '../data/structured';
 import { lyrics, notes2013 } from '../data/words';
 import { pathOf, type Language } from '../i18n/routes';
 import { ui } from '../i18n/ui';
@@ -15,6 +16,7 @@ const { language } = Astro.props;
 const text = ui[language].discography;
 ---
 
+<script is:inline type="application/ld+json" set:html={JSON.stringify(recordsData(Astro.site!))} />
 <p>
   {text.onSpotify}{' '}
   <a class="inline" href={links.spotify}>

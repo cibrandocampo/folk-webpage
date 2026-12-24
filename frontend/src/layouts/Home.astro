@@ -1,7 +1,9 @@
 ---
+import logo from '../assets/logo.png';
 import Logo from '../components/Logo.astro';
 import Menu from '../components/Menu.astro';
 import Squares from '../components/Squares.astro';
+import { bandData } from '../data/structured';
 import type { Language } from '../i18n/routes';
 import { siteName, ui } from '../i18n/ui';
 import Base from './Base.astro';
@@ -25,6 +27,12 @@ const { language } = Astro.props;
       document.documentElement.classList.add('opening');
     }
   </script>
+  <script
+    is:inline
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(bandData(Astro.site!, logo.src))}
+  />
   <main class="home">
     <div class="panel">
       <h1>
