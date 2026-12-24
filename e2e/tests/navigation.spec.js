@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { languageNames, menuNames, pages } from './site.js';
+import { homes, languageNames, menuNames, pages } from './site.js';
 
 for (const { path, versions } of pages) {
   test(`the language switch of ${path} stays in the section`, async ({ page }) => {
@@ -11,7 +11,7 @@ for (const { path, versions } of pages) {
   });
 }
 
-for (const { path, language } of pages.filter(({ path }) => /^\/(\w\w\/)?$/.test(path))) {
+for (const { path, language } of homes) {
   const sections = pages.filter((page) => page.language === language && page.path !== path);
   const menuLinks = (page) =>
     page.getByRole('navigation', { name: menuNames[language] }).getByRole('link');

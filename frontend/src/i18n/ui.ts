@@ -16,6 +16,8 @@ export const openGraphLocales: Record<Language, string> = {
 };
 
 interface Labels {
+  skipToContent: string;
+  menuButton: string;
   mainMenu: string;
   languageMenu: string;
   /** Name of each section, in the menu and as the page's `h1`. */
@@ -26,6 +28,8 @@ interface Labels {
 
 export const ui: Record<Language, Labels> = {
   gl: {
+    skipToContent: 'Ir ao contido',
+    menuButton: 'Menú',
     mainMenu: 'Menú principal',
     languageMenu: 'Idioma',
     sections: {
@@ -55,6 +59,8 @@ export const ui: Record<Language, Labels> = {
     },
   },
   es: {
+    skipToContent: 'Ir al contenido',
+    menuButton: 'Menú',
     mainMenu: 'Menú principal',
     languageMenu: 'Idioma',
     sections: {
@@ -84,6 +90,8 @@ export const ui: Record<Language, Labels> = {
     },
   },
   en: {
+    skipToContent: 'Skip to content',
+    menuButton: 'Menu',
     mainMenu: 'Main menu',
     languageMenu: 'Language',
     sections: {

@@ -41,6 +41,11 @@ for (const { path, language, versions } of pages) {
       expect(problems).toEqual([]);
     });
 
+    test('decodes the background photo together with the page', async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('.backdrop img')).toHaveAttribute('decoding', 'sync');
+    });
+
     test('never scrolls sideways', async ({ page }) => {
       await page.goto(path);
       for (const width of [320, 768, 1280]) {
@@ -61,3 +66,10 @@ for (const { path, language, versions } of pages) {
     });
   });
 }
+
+test('the photo fills the window behind a section on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/galeria/');
+  const box = await page.locator('.backdrop img').boundingBox();
+  expect(box).toEqual({ x: 0, y: 0, width: 360, height: 740 });
+});

@@ -1,13 +1,85 @@
+/* Both fonts are under the SIL Open Font License: see public/licences/.
+   Preloaded and `optional`: the text never changes font once painted, so page changes do not flicker. */
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../assets/fonts/open-sans.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Nothing You Could Do';
+  src: url('../assets/fonts/nothing-you-could-do.woff2') format('woff2');
+  font-display: optional;
+}
+
 :root {
+  --text: #5d5d5d;
+  --heading: #333;
+  --line: #ccc;
+  --handwritten: 'Nothing You Could Do', 'Bradley Hand', 'Segoe Script', cursive;
+
+  /* Wide screens: the panel has the same place and height on the home and on every section. */
+  --panel: min(57rem, 100%);
+  /* From 100vw, so that the page's scrollbar does not move the panel between pages. */
+  --panel-left: max(0px, calc((100vw - 57rem) / 2));
+  --panel-height: 37.25rem;
+  --panel-top: max(2rem, calc(50dvh - var(--panel-height) / 2));
+  --sidebar: 14rem;
+  --sidebar-padding: 2.625rem 1.25rem 1.25rem;
+
+  /* Where the content of a section is: the squares of the home gather there. */
+  --content-left: 0px;
+  --content-top: 6rem; /* below the logo and the menu button */
+  --content-width: 100vw;
+  --content-height: calc(100dvh - 6rem);
+
   color-scheme: light;
-  font-family: system-ui, sans-serif;
+  background: #000;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --content-left: calc(var(--panel-left) + var(--sidebar));
+    --content-top: var(--panel-top);
+    --content-width: calc(min(57rem, 100vw) - var(--sidebar));
+    --content-height: var(--panel-height);
+  }
 }
 
 body {
+  display: flow-root;
   margin: 0;
+  color: var(--text);
+  font-family: 'Open Sans', system-ui, sans-serif;
+  line-height: 1.6;
 }
 
-nav a {
-  display: inline-block;
-  padding-block: 0.75rem;
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  font-family: var(--handwritten);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.25rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+a {
+  color: var(--heading);
+}
+
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }

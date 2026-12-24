@@ -1,0 +1,70 @@
+---
+/** Positions (% of the free area) and rotation of the squares: fixed, so every visit looks the same. */
+const squares = [
+  [4, 8, 38],
+  [8, 82, -12],
+  [14, 46, 71],
+  [21, 12, 25],
+  [27, 90, 8],
+  [33, 36, -3],
+  [40, 68, 52],
+  [47, 18, 41],
+  [52, 55, 48],
+  [59, 92, -20],
+  [65, 30, 33],
+  [71, 74, 45],
+  [79, 6, 14],
+  [84, 26, -6],
+  [90, 60, 22],
+  [97, 38, 35],
+];
+---
+
+<div class="squares" aria-hidden="true">
+  {squares.map(([x, y, angle], index) => (
+    <i
+      style={`--x:${x};--y:${y};--delay:${index * 50}ms;rotate:${angle}deg;view-transition-name:square-${index}`}
+    />
+  ))}
+</div>
+
+<style>
+  .squares {
+    --size: 30px;
+
+    position: relative;
+    margin: 12px; /* room for the corners of the rotated squares */
+  }
+
+  i {
+    position: absolute;
+    left: calc((100% - var(--size)) * var(--x) / 100);
+    top: calc((100% - var(--size)) * var(--y) / 100);
+    width: var(--size);
+    height: var(--size);
+    background: rgb(255 255 255 / 0.3);
+    view-transition-class: square;
+  }
+
+  @media (width >= 48rem) {
+    .squares {
+      --size: 50px;
+    }
+  }
+
+  /* On opening the site (class set in Home.astro), the squares fly out of the panel. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.opening) i {
+      animation: fly-out 2s var(--delay) cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+    }
+  }
+
+  @keyframes fly-out {
+    from {
+      left: 0;
+      top: 50%;
+      rotate: 0deg;
+      opacity: 0;
+    }
+  }
+</style>

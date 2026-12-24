@@ -13,6 +13,15 @@
 - **Dependencies**: ESLint stays on 9 because `eslint-plugin-jsx-a11y` does not accept 10;
   `eslint-plugin-astro` stays on 1 because 2 and later need ESLint 10. TypeScript stays on 6 because
   `@astrojs/check` does not accept 7.
+- **Images decode late by default**: Astro writes `decoding="async"`, so an image present on every page (the
+  background) blinks on each page change. It needs `decoding="sync"`. Settled screenshots do not show it:
+  record the frames of the navigation.
+- **Fonts blink the same way**: with `font-display: swap` each page change paints a frame in fallback fonts,
+  even when cached. Preload them and use `optional`.
+- **The CSS build drops nameless animations**: `animation: 1s both` with the name set in another rule becomes
+  `none`. Use the longhands or repeat the name.
+- **One style sheet for all pages**: every section comes from the same route file, so a `:global()` rule in one
+  layout reaches the others. Limit it with `:has()`.
 
 ## Current context
 

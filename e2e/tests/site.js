@@ -19,3 +19,7 @@ export const pages = [...sitemap.matchAll(/<url>(.*?)<\/url>/gs)].map(([, entry]
 
 export const languageNames = { gl: 'Galego', es: 'Castellano', en: 'English' };
 export const menuNames = { gl: 'Menú principal', es: 'Menú principal', en: 'Main menu' };
+export const buttonNames = { gl: 'Menú', es: 'Menú', en: 'Menu' };
+
+/** The home pages, one per language. */
+export const homes = pages.filter(({ path }) => /^\/(\w\w\/)?$/.test(path));

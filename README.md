@@ -17,7 +17,8 @@ Conventions are in [CLAUDE.md](CLAUDE.md); plans in [docs/plans](docs/plans).
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The texts, photographs, recordings, covers and logo
-belong to their authors and are not covered by it.
+belong to their authors and are not covered by it. The fonts are under the SIL Open Font License
+(`frontend/public/licences/`).
 
 ## Authorship and process
 

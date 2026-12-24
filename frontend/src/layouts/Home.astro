@@ -1,0 +1,110 @@
+---
+import Logo from '../components/Logo.astro';
+import Menu from '../components/Menu.astro';
+import Squares from '../components/Squares.astro';
+import type { Language } from '../i18n/routes';
+import { siteName, ui } from '../i18n/ui';
+import Base from './Base.astro';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+---
+
+<Base
+  title={siteName}
+  {language}
+  page={{ section: 'home', description: ui[language].descriptions.home }}
+>
+  <script is:inline slot="head">
+    // Opening animation only when arriving from outside the site, and not with the back button.
+    const [{ type }] = performance.getEntriesByType('navigation');
+    if (type !== 'back_forward' && !document.referrer.startsWith(location.origin)) {
+      document.documentElement.classList.add('opening');
+    }
+  </script>
+  <main class="home">
+    <div class="panel">
+      <h1>
+        <Logo />
+      </h1>
+      <Menu section="home" {language} collapsible={false} />
+    </div>
+    <Squares />
+  </main>
+</Base>
+
+<style>
+  /* Small screens: the lake and its squares above, the panel below. */
+  main {
+    display: grid;
+    grid-template-rows: minmax(10rem, 1fr) auto;
+    min-height: 100dvh;
+  }
+
+  .panel {
+    grid-row: 2;
+    padding: 1.25rem;
+    background: #fff;
+    view-transition-name: home-menu;
+  }
+
+  h1 {
+    width: fit-content;
+    margin: 0 auto 1.25rem;
+  }
+
+  /* This style sheet reaches every page, hence the :has().
+     Frames the horizon in the strip above the panel, which is about 35rem high. */
+  @media (width < 48rem) {
+    :global(body:has(> .home) .backdrop) {
+      --strip: max(10rem, calc(100dvh - 35rem));
+
+      inset-block: calc(var(--strip) * -0.35) auto;
+      height: calc(var(--strip) * 2.2);
+    }
+
+    :global(body:has(> .home) .backdrop img) {
+      object-position: 65%;
+    }
+  }
+
+  @media (width >= 48rem) {
+    main {
+      grid-template: 15rem 1fr / var(--sidebar) minmax(0, 1fr);
+      min-height: 0;
+      margin-block: var(--panel-top);
+      margin-inline-start: var(--panel-left);
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      box-sizing: border-box;
+      grid-row: 1 / -1;
+      min-height: var(--panel-height);
+      view-transition-name: sidebar;
+      padding: var(--sidebar-padding);
+    }
+
+    h1 {
+      margin-block: 0;
+    }
+  }
+
+  /* On opening the site, the photo appears out of the black, as on the original. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.opening .backdrop) {
+      animation: light-up 2.4s ease-in-out backwards;
+    }
+  }
+
+  @keyframes light-up {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
