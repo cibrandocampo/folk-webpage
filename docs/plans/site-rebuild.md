@@ -35,7 +35,7 @@ content, responsive and accessible, hosted on GitHub Pages under the same domain
 | Existing texts | Corrected at the user's request; surnames and the dialect of the lyrics stay | They are the band's |
 | Past members | Short list under the last line-up on the live page | The site becomes the band's archive |
 | Facts from Wikipedia | Interesting facts missing from the old site may be added, in our own words | The band's side created the article; its text is still not copied |
-| Structured data | `MusicGroup` JSON-LD with the domain, Instagram, Spotify and Wikipedia | Ties the name to the domain in search engines |
+| Structured data | JSON-LD: `MusicGroup` with the domain, Instagram, Spotify and Wikipedia; the records and the videos | Ties the name to the domain in search engines |
 
 ### Facts to add from the Wikipedia article
 

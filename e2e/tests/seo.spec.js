@@ -39,12 +39,14 @@ for (const { path } of homes) {
     const band = await dataOf(page);
     expect(band).toMatchObject({
       '@type': 'MusicGroup',
-      name: await page.title(),
+      name: (await page.title()).split(' | ')[0],
+      description: await page.locator('meta[name="description"]').getAttribute('content'),
       url: `${site}/`,
       foundingDate: '1999',
       genre: 'Folk',
     });
     expect(band.foundingLocation.name).toContain('Baixa Limia');
+    expect(band.member).toHaveLength(6);
     expect(band.sameAs.map((url) => new URL(url).host)).toEqual([
       'www.instagram.com',
       'open.spotify.com',
@@ -74,5 +76,41 @@ test('the discography describes its four records', async ({ page }) => {
       undefined,
       undefined,
     ]);
+  }
+});
+
+test('the titles of the home pages say what the band is', async ({ page }) => {
+  const titles = { gl: 'Música folk galega', es: 'Música folk gallega', en: 'Galician folk music' };
+  for (const { path, language } of homes) {
+    await page.goto(path);
+    expect((await page.title()).split(' | ')[1]).toBe(titles[language]);
+  }
+});
+
+test('robots.txt lets every crawler in and leads to the sitemap', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('User-agent: *\nAllow: /\n');
+  expect(robots).not.toContain('Disallow');
+  expect(robots).toContain(`Sitemap: ${site}/sitemap-index.xml`);
+  expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
+});
+
+test('the videos page describes each video, with a still that exists', async ({
+  page,
+  request,
+}) => {
+  for (const path of ['/audiovisuais/', '/es/audiovisuales/', '/en/videos/']) {
+    await page.goto(path);
+    const { '@graph': videos } = await dataOf(page);
+    const headings = await page.locator('article h2 span').allInnerTexts();
+    expect(videos.map(({ name }) => name)).toEqual(
+      headings.map((title) => title.replaceAll('"', '')),
+    );
+    for (const video of videos) {
+      expect(video.uploadDate).toMatch(/^20\d\d-\d\d-\d\dT/);
+      expect(video.duration).toMatch(/^PT\d+S$/);
+      const still = await request.get(new URL(video.thumbnailUrl).pathname);
+      expect(still.headers()['content-type']).toBe('image/jpeg');
+    }
   }
 });

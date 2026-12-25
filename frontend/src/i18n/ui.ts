@@ -23,6 +23,8 @@ interface Labels {
   /** Name of each section, in the menu and as the page's `h1`. */
   sections: Record<Section, string>;
   descriptions: Record<Section, string>;
+  /** What the band is, after its name in the title of the home. */
+  tagline: string;
   live: { pastMembersTitle: string };
   gallery: { previous: string; next: string; close: string };
   discography: {
@@ -69,10 +71,12 @@ export const ui: Record<Language, Labels> = {
       live: 'Os músicos de Kérkennai e fotos dos seus concertos.',
       gallery: 'Fotos dos concertos de Kérkennai en Galicia, Asturias, Lorient e Marrocos.',
       discography: 'Discos de Kérkennai, cos seus temas, notas e letras.',
-      music: 'Escoita as cancións de Kérkennai.',
+      music:
+        'Escoita a música de Kérkennai: os mellores temas e os seus discos completos, en Spotify.',
       videos: 'Vídeos de Kérkennai e colaboracións en curtametraxes e documentais.',
       contact: 'Teléfono, correo electrónico e redes sociais de Kérkennai.',
     },
+    tagline: 'Música folk galega',
     live: { pastMembersTitle: 'Antigos compoñentes' },
     gallery: { previous: 'Anterior', next: 'Seguinte', close: 'Pechar' },
     discography: {
@@ -126,10 +130,12 @@ export const ui: Record<Language, Labels> = {
       live: 'Los músicos de Kérkennai y fotos de sus conciertos.',
       gallery: 'Fotos de los conciertos de Kérkennai en Galicia, Asturias, Lorient y Marruecos.',
       discography: 'Discos de Kérkennai, con sus temas, notas y letras.',
-      music: 'Escucha las canciones de Kérkennai.',
+      music:
+        'Escucha la música de Kérkennai: los mejores temas y sus discos completos, en Spotify.',
       videos: 'Vídeos de Kérkennai y colaboraciones en cortometrajes y documentales.',
       contact: 'Teléfono, correo electrónico y redes sociales de Kérkennai.',
     },
+    tagline: 'Música folk gallega',
     live: { pastMembersTitle: 'Antiguos componentes' },
     gallery: { previous: 'Anterior', next: 'Siguiente', close: 'Cerrar' },
     discography: {
@@ -183,10 +189,11 @@ export const ui: Record<Language, Labels> = {
       live: 'The musicians of Kérkennai and photos of their concerts.',
       gallery: 'Photos of Kérkennai’s concerts in Galicia, Asturias, Lorient and Morocco.',
       discography: 'Kérkennai’s records, with their tracks, notes and lyrics.',
-      music: 'Listen to Kérkennai’s songs.',
+      music: 'Listen to Kérkennai: their best tracks and their full records, on Spotify.',
       videos: 'Videos by Kérkennai and their work for short films and documentaries.',
       contact: 'Kérkennai’s phone, email and social networks.',
     },
+    tagline: 'Galician folk music',
     live: { pastMembersTitle: 'Past members' },
     gallery: { previous: 'Previous', next: 'Next', close: 'Close' },
     discography: {

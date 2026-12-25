@@ -16,7 +16,7 @@ const { language } = Astro.props;
 ---
 
 <Base
-  title={siteName}
+  title={`${siteName} | ${ui[language].tagline}`}
   {language}
   page={{ section: 'home', description: ui[language].descriptions.home }}
 >
@@ -31,7 +31,7 @@ const { language } = Astro.props;
     is:inline
     slot="head"
     type="application/ld+json"
-    set:html={JSON.stringify(bandData(Astro.site!, logo.src))}
+    set:html={JSON.stringify(bandData(Astro.site!, logo.src, language))}
   />
   <main class="home">
     <div class="panel">

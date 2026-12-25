@@ -58,8 +58,9 @@ Keep this order: each step needs the one before.
    ```
 8. **Leave the old server on for a week**, then switch it off.
 
-Afterwards: try the site on a phone without a VPN, the five videos included, and add the domain to Google Search
-Console with its sitemap (`/sitemap-index.xml`), if wanted.
+Afterwards: try the site on a phone without a VPN, the six videos included, and add the domain to Google Search
+Console with its sitemap (`/sitemap-index.xml`): it is
+what makes Google visit the new pages soon.
 
 ## Going back
 

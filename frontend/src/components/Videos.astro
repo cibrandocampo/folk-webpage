@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { videosData } from '../data/structured';
 import { videos } from '../data/videos';
 import type { Language } from '../i18n/routes';
 import { ui } from '../i18n/ui';
@@ -8,9 +9,15 @@ interface Props {
   language: Language;
 }
 
-const { collaborationIn, play } = ui[Astro.props.language].videos;
+const { language } = Astro.props;
+const { collaborationIn, play } = ui[language].videos;
 ---
 
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(videosData(Astro.site!, language))}
+/>
 {videos.map(({ title, collaboration, id, ratio, still, plain }) => (
   <article>
     <h2 id={`video-${id}`}>
