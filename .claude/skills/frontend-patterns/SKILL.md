@@ -17,7 +17,8 @@ cannot do it, and every page must be readable without JavaScript.
 - Every page exists in the three languages. The language switch leads to the same page, not to the home.
 - `<html lang>`, canonical and `hreflang` come from the layout. Mark text in another language with `lang`
   (song titles, lyrics and the track notes left untranslated are Galician on every version).
-- Slugs are translated: menu, language switch, `hreflang` and sitemap all read the one route map. Never write a path by hand.
+- Slugs are translated: menu, language switch, `hreflang` and sitemap all read the one route map. Never write a path by hand
+  (except the links to the videos page in `content/about/`, which are Markdown and have a test).
 
 ## Content
 
@@ -32,6 +33,7 @@ cannot do it, and every page must be readable without JavaScript.
   Never upscale, except the full-screen background. The originals are small: lay them out at a size they can fill.
 - Source files are public too: remove metadata when copying them into the repository, without re-encoding
   (`exiftool -all= --icc_profile:all`, in a container).
+- Icons: `Icon.astro`, inline and decorative; an icon alone in a link or button needs `aria-label` and `title`.
 - `alt` describes the picture in the page's language; decorative images get `alt=""`.
 - Music: Spotify's player, on the music page only. No audio files of our own. Never play anything automatically.
 
@@ -54,6 +56,6 @@ no horizontal scroll at 320 px.
 
 ## Privacy
 
-No analytics, cookies, embeds or third-party requests on load. The Spotify and Vimeo players load only when
-the visitor presses play. Fonts are self-hosted. Social networks
-are plain links.
+No analytics, cookies, embeds or third-party requests on load. The Spotify, Vimeo and YouTube players load only when
+the visitor presses play. Where there is a player there is no text link to the same thing. Fonts are self-hosted. Social networks
+are plain links, shown as icons on the contact page.

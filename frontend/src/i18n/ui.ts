@@ -26,8 +26,6 @@ interface Labels {
   live: { pastMembersTitle: string };
   gallery: { previous: string; next: string; close: string };
   discography: {
-    onSpotify: string;
-    profile: string;
     coverOf: string;
     listen: string;
     label: string;
@@ -41,12 +39,10 @@ interface Labels {
     player: string;
     load: string;
     note: string;
-    open: string;
     choose: string;
     best: string;
-    all: string;
   };
-  videos: { collaborationIn: string; play: string; watch: string };
+  videos: { collaborationIn: string; play: string };
   contact: { intro: string; phone: string; email: string; elsewhere: string };
   notFound: { title: string; message: string; home: string };
 }
@@ -80,8 +76,6 @@ export const ui: Record<Language, Labels> = {
     live: { pastMembersTitle: 'Antigos compoñentes' },
     gallery: { previous: 'Anterior', next: 'Seguinte', close: 'Pechar' },
     discography: {
-      onSpotify: 'Toda a discografía está en Spotify.',
-      profile: 'Ir ao perfil',
       coverOf: 'Portada de',
       listen: 'Escoitar',
       label: 'Selo',
@@ -95,12 +89,10 @@ export const ui: Record<Language, Labels> = {
       player: 'Reprodutor de Spotify',
       load: 'Abrir o reprodutor',
       note: 'O reprodutor é de Spotify: ao abrilo cárganse as súas cookies. Sen iniciar sesión en Spotify soan 30 segundos de cada tema.',
-      open: 'Abrir en Spotify',
       choose: 'Escolle que escoitar',
       best: 'Os mellores temas',
-      all: 'Ver o perfil completo en Spotify',
     },
-    videos: { collaborationIn: 'Colaboración en', play: 'Reproducir', watch: 'Ver en Vimeo' },
+    videos: { collaborationIn: 'Colaboración en', play: 'Reproducir' },
     contact: {
       intro: 'Poden poñerse en contacto connosco dalgunha das seguintes formas:',
       phone: 'Por teléfono:',
@@ -141,8 +133,6 @@ export const ui: Record<Language, Labels> = {
     live: { pastMembersTitle: 'Antiguos componentes' },
     gallery: { previous: 'Anterior', next: 'Siguiente', close: 'Cerrar' },
     discography: {
-      onSpotify: 'Toda la discografía está en Spotify.',
-      profile: 'Ir al perfil',
       coverOf: 'Portada de',
       listen: 'Escuchar',
       label: 'Sello',
@@ -156,12 +146,10 @@ export const ui: Record<Language, Labels> = {
       player: 'Reproductor de Spotify',
       load: 'Abrir el reproductor',
       note: 'El reproductor es de Spotify: al abrirlo se cargan sus cookies. Sin iniciar sesión en Spotify suenan 30 segundos de cada tema.',
-      open: 'Abrir en Spotify',
       choose: 'Elige qué escuchar',
       best: 'Los mejores temas',
-      all: 'Ver el perfil completo en Spotify',
     },
-    videos: { collaborationIn: 'Colaboración en', play: 'Reproducir', watch: 'Ver en Vimeo' },
+    videos: { collaborationIn: 'Colaboración en', play: 'Reproducir' },
     contact: {
       intro: 'Pueden ponerse en contacto con nosotros de alguna de las siguientes formas:',
       phone: 'Por teléfono:',
@@ -202,8 +190,6 @@ export const ui: Record<Language, Labels> = {
     live: { pastMembersTitle: 'Past members' },
     gallery: { previous: 'Previous', next: 'Next', close: 'Close' },
     discography: {
-      onSpotify: 'The whole discography is on Spotify.',
-      profile: 'Go to the profile',
       coverOf: 'Cover of',
       listen: 'Listen',
       label: 'Label',
@@ -217,12 +203,10 @@ export const ui: Record<Language, Labels> = {
       player: 'Spotify player',
       load: 'Open the player',
       note: 'The player belongs to Spotify: opening it loads its cookies. Without a Spotify session, 30 seconds of each track are played.',
-      open: 'Open in Spotify',
       choose: 'Choose what to listen to',
       best: 'The best tracks',
-      all: 'See the full profile on Spotify',
     },
-    videos: { collaborationIn: 'Contribution to', play: 'Play', watch: 'Watch on Vimeo' },
+    videos: { collaborationIn: 'Contribution to', play: 'Play' },
     contact: {
       intro: 'You can contact us in any of these ways:',
       phone: 'By phone:',

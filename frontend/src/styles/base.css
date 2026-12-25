@@ -78,6 +78,46 @@ a {
   color: var(--heading);
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.button:hover {
+  background: #333;
+}
+
+.button svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The players of videos.ts. */
+main iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #000;
+}
+
 :focus-visible {
   outline: 2px solid #000;
   outline-offset: 2px;

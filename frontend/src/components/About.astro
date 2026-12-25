@@ -16,12 +16,42 @@ const { Content } = await render(entry);
   <Content />
 </div>
 
+<script>
+  import '../scripts/videos';
+</script>
+
 <style>
   .about :global(img) {
     display: block;
     max-width: 100%;
     height: auto;
     margin-inline: auto;
+  }
+
+  /* The short films named in the text: a small play button that leads to them. */
+  .about :global(a[href*='#video-']) {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    background: #000;
+    color: #fff;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-decoration: none;
+    vertical-align: 0.0625rem;
+  }
+
+  .about :global(a[href*='#video-']:hover) {
+    background: #333;
+  }
+
+  .about :global(a[href*='#video-']::before) {
+    content: '';
+    width: 0.5rem;
+    height: 0.625rem;
+    margin-inline-end: 0.375rem;
+    background: currentcolor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 
   .about :global(p:last-child) {

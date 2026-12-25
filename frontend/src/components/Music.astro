@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import { links } from '../data/links';
 import { playlist, records } from '../data/records';
 import type { Language } from '../i18n/routes';
 import { ui } from '../i18n/ui';
+import Icon from './Icon.astro';
 
 interface Props {
   language: Language;
@@ -31,20 +31,12 @@ const spotify = 'https://open.spotify.com';
   <p class="chosen" id="chosen" aria-live="polite">
     {text.best}
   </p>
-  <button type="button" id="load" hidden aria-describedby="chosen">
+  <button type="button" class="button" id="load" hidden aria-describedby="chosen">
+    <Icon name="play" />
     {text.load}
   </button>
   <p class="note">{text.note}</p>
 </div>
-<p>
-  <a class="open" id="open" href={`${spotify}/${choices[0].path}`} aria-describedby="chosen-link">
-    {text.open}
-  </a>
-  <span id="chosen-link" hidden>
-    {text.best}
-  </span>
-</p>
-
 <h2>{text.choose}</h2>
 <ul>
   {choices.map(({ key, title, path, cover, lang }) => (
@@ -53,28 +45,21 @@ const spotify = 'https://open.spotify.com';
         {cover ? (
           <Image src={cover} alt="" />
         ) : (
-          <span class="best" aria-hidden="true">
-            ♪
+          <span class="best">
+            <Icon name="note" />
           </span>
         )}
-        <span lang={lang}>{title}</span> {key}
+        <span lang={lang}>{title}</span> <small>{key}</small>
       </a>
     </li>
   ))}
 </ul>
-<p>
-  <a class="open" href={links.spotify}>
-    {text.all}
-  </a>
-</p>
-
 <script>
   // Nothing is requested from Spotify until its player is asked for.
   // Without JavaScript, each choice is a link to Spotify.
   const panel = document.querySelector<HTMLElement>('#player');
   if (panel) {
     const load = document.querySelector<HTMLButtonElement>('#load')!;
-    const open = document.querySelector<HTMLAnchorElement>('#open')!;
     const choices = [...document.querySelectorAll<HTMLAnchorElement>('a[data-path]')];
     let chosen = choices[0];
     let player: HTMLIFrameElement | undefined;
@@ -94,8 +79,6 @@ const spotify = 'https://open.spotify.com';
       chosen = choice;
       for (const each of choices) each.removeAttribute('aria-current');
       choice.setAttribute('aria-current', 'true');
-      document.querySelector('#chosen-link')!.textContent = choice.dataset.title!;
-      open.href = choice.href;
       if (player) {
         if (changed) showPlayer();
       } else {
@@ -123,7 +106,7 @@ const spotify = 'https://open.spotify.com';
 
 <style>
   .player,
-  :global(main iframe) {
+  :global(iframe[src*='spotify']) {
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -153,18 +136,12 @@ const spotify = 'https://open.spotify.com';
     font-size: 1.75rem;
   }
 
-  button {
-    min-height: 2.75rem;
-    padding: 0.5rem 1.5rem;
-    border: 1px solid #fff;
+  .button {
     background: #fff;
     color: #000;
-    font: inherit;
-    text-transform: uppercase;
-    cursor: pointer;
   }
 
-  button:hover {
+  .button:hover {
     background: #ddd;
   }
 
@@ -173,9 +150,8 @@ const spotify = 'https://open.spotify.com';
     font-size: 0.875rem;
   }
 
-  .open {
-    display: inline-block;
-    padding-block: 0.625rem;
+  h2 {
+    margin-block-start: 2rem;
   }
 
   ul {
@@ -210,7 +186,17 @@ const spotify = 'https://open.spotify.com';
     place-items: center;
     background: #000;
     color: #fff;
-    font-size: 4rem;
+  }
+
+  .best :global(svg) {
+    width: 40%;
+    height: 40%;
+    stroke-width: 1.25;
+  }
+
+  small {
+    display: block;
+    font-weight: 400;
   }
 
   a[aria-current] :is(img, .best) {

@@ -82,7 +82,17 @@ test('the skip link appears on focus and leads to the content', async ({ page })
 for (const width of [360, 768, 1280]) {
   test(`links and buttons are at least 44 px high at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/en/', '/galeria/', '/en/gallery/', '/nothing-here/']) {
+    for (const path of [
+      '/',
+      '/en/',
+      '/galeria/',
+      '/en/gallery/',
+      '/discografia/',
+      '/musica/',
+      '/audiovisuais/',
+      '/contacto/',
+      '/nothing-here/',
+    ]) {
       await page.goto(path);
       const button = page.locator('button[popovertarget]:visible');
       if (await button.count()) await button.click();

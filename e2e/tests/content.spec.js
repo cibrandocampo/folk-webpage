@@ -11,32 +11,59 @@ const videoLinks = [
 const versions = (path) => Object.values(pages.find((page) => page.path === path).versions);
 const hrefs = (links) => links.evaluateAll((all) => all.map((link) => link.getAttribute('href')));
 
-for (const path of versions('/presentacion/')) {
+/** Answers for Vimeo and YouTube; returns the list of what is asked of them. */
+const stubPlayers = async (page) => {
+  const asked = [];
+  await page.route(/vimeo|youtube/, (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({ contentType: 'text/html', body: 'player' });
+  });
+  return asked;
+};
+
+const aboutPages = pages.find((page) => page.path === '/presentacion/').versions;
+const videoPages = pages.find((page) => page.path === '/audiovisuais/').versions;
+for (const [language, path] of Object.entries(aboutPages)) {
   test(`${path} tells the story with its photos and videos`, async ({ page }) => {
-    await page.goto(path);
+    const asked = await stubPlayers(page);
+    await page.goto(path, { waitUntil: 'networkidle' });
     const main = page.getByRole('main');
     await expect(main.getByText('Pepe Quintas')).toBeVisible();
     await expect(main.locator('img')).toHaveCount(5);
-    expect(await hrefs(main.getByRole('link'))).toEqual([
-      'https://vimeo.com/78149298',
-      'https://vimeo.com/7211118',
-      'https://vimeo.com/77670038',
-      'https://www.youtube.com/watch?v=cmLQCBhyyXc',
-    ]);
+    const youtube = 'https://www.youtube.com/watch?v=cmLQCBhyyXc';
+    expect(await hrefs(main.locator('a:has(img)'))).toEqual([videoLinks[2], youtube]);
+    expect(asked).toEqual([]);
+
+    const players = [
+      'https://player.vimeo.com/video/77670038?autoplay=1&dnt=1',
+      'https://www.youtube-nocookie.com/embed/cmLQCBhyyXc?autoplay=1',
+    ];
+    for (const [index, title] of ['Quintana 2012', 'Xan das Congostras'].entries()) {
+      await main.getByRole('link', { name: title }).click();
+      await expect(main.locator('iframe')).toHaveCount(1);
+      await expect(main.locator('iframe')).toHaveAttribute('src', players[index]);
+      await expect(main.locator('iframe')).toHaveAttribute('title', title);
+      await expect(main.locator('iframe')).toBeFocused();
+    }
+    await expect(page).toHaveURL(path);
+  });
+
+  test(`${path} leads from each short film to its video on this site`, async ({ page }) => {
+    for (const [index, id] of ['78149298', '7211118'].entries()) {
+      await page.goto(path);
+      await page.locator('main a:not(:has(img))').nth(index).click();
+      await expect(page).toHaveURL(`${videoPages[language]}#video-${id}`);
+      await expect(page.locator(`#video-${id}`)).toBeInViewport();
+    }
   });
 }
 
 for (const path of versions('/audiovisuais/')) {
   test(`${path} plays the videos in place, one at a time, only when asked`, async ({ page }) => {
-    const requests = [];
-    await page.route('https://player.vimeo.com/**', (route) => {
-      requests.push(route.request().url());
-      return route.fulfill({ contentType: 'text/html', body: 'player' });
-    });
+    const requests = await stubPlayers(page);
     await page.goto(path, { waitUntil: 'networkidle' });
     const main = page.getByRole('main');
-    expect(await hrefs(main.locator('.watch'))).toEqual(videoLinks);
-    expect(await hrefs(main.locator('.still'))).toEqual(videoLinks);
+    expect(await hrefs(main.getByRole('link'))).toEqual(videoLinks);
     expect(requests).toEqual([]);
     for (const [index, link] of videoLinks.entries()) {
       await main.locator('article').nth(index).locator('.still').click();
@@ -50,6 +77,9 @@ for (const path of versions('/audiovisuais/')) {
       );
     }
     await expect(main.locator('.still')).toHaveCount(4);
+    // The last one, 640×408, has the shape of its film: no black bars.
+    const { width, height } = await main.locator('iframe').boundingBox();
+    expect(width / height).toBeCloseTo(640 / 408, 1);
   });
 }
 
@@ -64,6 +94,12 @@ for (const path of versions('/contacto/')) {
       expect.stringContaining('facebook.com/'),
       expect.stringContaining('wikipedia.org/'),
     ]);
+    // The networks are icons alone: each one needs its name.
+    for (const name of ['Spotify', 'Instagram', 'Facebook', 'Wikipedia']) {
+      const network = page.getByRole('link', { name, exact: true });
+      await expect(network).toHaveAttribute('title', name);
+      await expect(network.locator('svg')).toBeVisible();
+    }
   });
 }
 
@@ -227,6 +263,12 @@ for (const [path, { music, listen, folded, words, credit }] of Object.entries(di
   }) => {
     await page.goto(path);
     const records = page.locator('article');
+    const index = page.locator('.index a');
+    expect(await hrefs(index)).toEqual(['#2013', '#2012', '#2007', '#2003']);
+    await index.last().click();
+    await expect(records.last()).toBeInViewport();
+    // Everything stays on this site: no link leads out of it.
+    await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
     await expect(records).toHaveCount(4);
     for (const [index, [first, last, count]] of tracks.entries()) {
       const shown = records.nth(index).locator(':scope > ol > li');

@@ -2,6 +2,7 @@
 // GitHub Pages serves this one page for every unknown address, so it speaks the three languages.
 import { defaultLanguage, languages, pathOf } from '../i18n/routes';
 import { siteName, ui } from '../i18n/ui';
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -13,7 +14,10 @@ import Base from '../layouts/Base.astro';
         <h2>{ui[language].notFound.title}</h2>
         <p>{ui[language].notFound.message}</p>
         <p>
-          <a href={pathOf('home', language)}>{ui[language].notFound.home}</a>
+          <a class="button" href={pathOf('home', language)}>
+            <Icon name="home" />
+            {ui[language].notFound.home}
+          </a>
         </p>
       </section>
     ))}
@@ -27,10 +31,5 @@ import Base from '../layouts/Base.astro';
     margin: var(--panel-top) auto;
     padding: 1.5rem;
     background: #fff;
-  }
-
-  a {
-    display: inline-block;
-    padding-block: 0.625rem;
   }
 </style>

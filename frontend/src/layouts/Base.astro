@@ -66,8 +66,21 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <script is:inline>
       // Tells the page transition which change this is: see styles/transitions.css.
       addEventListener('pagereveal', ({ viewTransition }) => {
+        if (!viewTransition) return;
+        // While it is animated the page takes no clicks: the first one ends the animation and is passed on.
+        const passOn = ({ target, clientX, clientY, ctrlKey, metaKey, shiftKey }) => {
+          if (target !== document.documentElement) return;
+          viewTransition.skipTransition();
+          if (ctrlKey || metaKey || shiftKey) return;
+          viewTransition.finished.then(() =>
+            document.elementFromPoint(clientX, clientY)?.closest('a, button, summary')?.click(),
+          );
+        };
+        addEventListener('click', passOn);
+        viewTransition.finished.finally(() => removeEventListener('click', passOn));
+
         const from = window.navigation?.activation?.from?.url;
-        if (!viewTransition || !from) return;
+        if (!from) return;
         const isHome = (path) => /^\/(\w\w\/)?$/.test(path);
         const [fromHome, toHome] = [isHome(new URL(from).pathname), isHome(location.pathname)];
         viewTransition.types.add(

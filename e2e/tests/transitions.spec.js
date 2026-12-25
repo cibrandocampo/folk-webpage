@@ -201,6 +201,21 @@ test.describe('with the page change stopped', () => {
     expect(new Set([start, middle, end]).size).toBe(3);
   });
 
+  test('a click during the page change is not lost', async ({ page }) => {
+    await page.goto('/contacto/');
+    await follow(page, '/galeria/');
+    await page.waitForFunction(() => window.stopped);
+    const photo = await page.locator('.photos a').first().boundingBox();
+    await page.mouse.click(photo.x + 50, photo.y + 50);
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    // The next clicks are the browser's own again: one press, one step.
+    await page.locator('.photos a').first().click();
+    await page.getByRole('button', { name: 'Seguinte' }).click();
+    await expect(page.getByRole('dialog').locator('p')).toContainText('(2/21)');
+  });
+
   for (const target of ['/musica/', '/es/galeria/']) {
     test(`after scrolling, ${target} is in place before its title is written`, async ({ page }) => {
       await page.goto('/galeria/');

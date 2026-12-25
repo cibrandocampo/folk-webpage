@@ -1,6 +1,7 @@
 ---
 import { languages, pathOf, sections, type Language, type Section } from '../i18n/routes';
 import { languageNames, ui } from '../i18n/ui';
+import Icon from './Icon.astro';
 
 interface Props {
   section: Section;
@@ -16,6 +17,7 @@ const entries = sections.filter((entry) => entry !== 'home');
 
 {collapsible && (
   <button type="button" popovertarget="menu">
+    <Icon name="menu" />
     {labels.menuButton}
   </button>
 )}
@@ -143,6 +145,9 @@ const entries = sections.filter((entry) => entry !== 'home');
   }
 
   button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     min-height: 2.75rem;
     padding-inline: 1rem;
     border: 1px solid currentcolor;

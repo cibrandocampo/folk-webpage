@@ -8,7 +8,7 @@ interface Props {
   language: Language;
 }
 
-const { collaborationIn, play, watch } = ui[Astro.props.language].videos;
+const { collaborationIn, play } = ui[Astro.props.language].videos;
 ---
 
 {videos.map(({ title, collaboration, id, ratio, still }) => (
@@ -19,39 +19,17 @@ const { collaborationIn, play, watch } = ui[Astro.props.language].videos;
     <a
       class:list={['still', { poster: collaboration }]}
       href={`https://vimeo.com/${id}`}
-      data-video={id}
       data-title={title}
       style={`--ratio: ${ratio}`}
       aria-describedby={`video-${id}`}
     >
       <Image src={still} alt={play} />
     </a>
-    <a class="watch" href={`https://vimeo.com/${id}`} aria-describedby={`video-${id}`}>
-      {watch}
-    </a>
   </article>
 ))}
 
 <script>
-  // The still becomes Vimeo's player when pressed: nothing is requested from Vimeo before that.
-  // Without JavaScript, the still is a link to the video.
-  let playing: { still: HTMLElement; player: HTMLElement } | undefined;
-
-  for (const still of document.querySelectorAll<HTMLAnchorElement>('a[data-video]')) {
-    still.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      playing?.player.replaceWith(playing.still); // one video at a time
-      const player = document.createElement('iframe');
-      player.src = `https://player.vimeo.com/video/${still.dataset.video}?autoplay=1&dnt=1`;
-      player.title = still.dataset.title!;
-      player.allow = 'autoplay; fullscreen; picture-in-picture';
-      player.style.cssText = `aspect-ratio: ${still.style.getPropertyValue('--ratio')}`;
-      still.replaceWith(player);
-      player.focus();
-      playing = { still, player };
-    });
-  }
+  import '../scripts/videos';
 </script>
 
 <style>
@@ -93,18 +71,5 @@ const { collaborationIn, play, watch } = ui[Astro.props.language].videos;
   .poster::after {
     background: #ddd;
     clip-path: polygon(38% 30%, 38% 70%, 72% 50%);
-  }
-
-  article :global(iframe) {
-    display: block;
-    width: 100%;
-    border: 0;
-    background: #000;
-  }
-
-  .watch {
-    display: block;
-    width: fit-content;
-    padding-block: 0.625rem;
   }
 </style>

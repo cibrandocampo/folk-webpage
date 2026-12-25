@@ -23,7 +23,7 @@ content, responsive and accessible, hosted on GitHub Pages under the same domain
 | Repository | `folk-webpage`, without the band's name | Search engines must find the domain |
 | News | Removed | The band is no longer active |
 | Contact | Same phone (confirmed), new email address given by the user | The old address is out of date |
-| Social networks | Small Facebook and Instagram links, only on the contact page | User's choice |
+| Social networks | Small Facebook and Instagram links, shown as icons, only on the contact page | User's choice |
 | Wikipedia | Link to the band's article in the Galician Wikipedia, next to the social links | Given by the user as a reference |
 | Photos | Use the current ones | The user is asking for the originals |
 | Pages | One per section and language instead of a single page | Shareable, indexable, works without JavaScript |
@@ -110,7 +110,7 @@ Track notes that are in Galician on the Spanish and English pages stay so, marke
 Music: one Spotify player, on the music page only. It starts with a playlist of the best tracks, and the three
 covers below it switch the same player to a whole record. Nothing loads from Spotify until the visitor presses
 play. Tested without a session: 30 seconds of each track, some 35 requests and two cookies. So the page says
-that full tracks need Spotify, with a link to open them there. The discography links to the music page.
+that full tracks need Spotify. The discography links to the music page.
 
 ### Fonts
 

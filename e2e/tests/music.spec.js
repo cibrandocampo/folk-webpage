@@ -36,21 +36,22 @@ for (const [language, path] of Object.entries(versions)) {
 
   test(`${path} explains the player in its language`, async ({ page }) => {
     await page.goto(path);
-    const [button, best, choose, open] = {
-      gl: ['Abrir o reprodutor', 'Os mellores temas', 'Escolle que escoitar', 'Abrir en Spotify'],
-      es: ['Abrir el reproductor', 'Los mejores temas', 'Elige qué escuchar', 'Abrir en Spotify'],
-      en: ['Open the player', 'The best tracks', 'Choose what to listen to', 'Open in Spotify'],
+    const [button, best, choose] = {
+      gl: ['Abrir o reprodutor', 'Os mellores temas', 'Escolle que escoitar'],
+      es: ['Abrir el reproductor', 'Los mejores temas', 'Elige qué escuchar'],
+      en: ['Open the player', 'The best tracks', 'Choose what to listen to'],
     }[language];
     await expect(page.locator('#load')).toHaveText(button);
     await expect(page.locator('#chosen')).toHaveText(best);
     await expect(page.locator('main h2')).toHaveText(choose);
-    await expect(page.locator('#open')).toHaveText(open);
+    // The player already leads to Spotify: the four choices are the only links.
+    await expect(page.getByRole('main').getByRole('link')).toHaveCount(4);
     await expect(page.locator('.note')).toContainText('30');
     await expect(page.locator('.note')).toContainText('cookies');
   });
 }
 
-test('each choice switches the one player and the link, and is marked', async ({ page }) => {
+test('each choice switches the one player and is marked', async ({ page }) => {
   await stub(page);
   await page.goto('/musica/');
   await load(page);
@@ -61,10 +62,6 @@ test('each choice switches the one player and the link, and is marked', async ({
     await expect(page.locator('iframe')).toHaveCount(1);
     await expect(page.locator('iframe')).toHaveAttribute('src', embed(addresses[index]));
     await expect(page.locator('iframe')).toHaveAttribute('title', /^Reprodutor de Spotify: .+/);
-    await expect(page.locator('#open')).toHaveAttribute(
-      'href',
-      `https://open.spotify.com/${addresses[index]}`,
-    );
     await expect(page.locator('[aria-current="true"][data-path]')).toHaveCount(1);
     await expect(choices.nth(index)).toHaveAttribute('aria-current', 'true');
   }

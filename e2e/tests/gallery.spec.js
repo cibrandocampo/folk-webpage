@@ -69,7 +69,10 @@ for (const [language, path] of Object.entries(versions)) {
     expect(new Set(shown).size).toBe(21);
     expect(shown).not.toContain('');
     [0, 9, 20].forEach((photo, index) => expect(shown[photo]).toMatch(descriptions[index]));
-    await expect(page.locator('#viewer button')).toHaveText(buttons);
+    const names = await page
+      .locator('#viewer button')
+      .evaluateAll((all) => all.map((button) => button.getAttribute('aria-label')));
+    expect(names).toEqual(buttons);
   });
 }
 

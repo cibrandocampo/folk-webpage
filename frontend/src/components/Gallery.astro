@@ -3,6 +3,7 @@ import { getImage, Image } from 'astro:assets';
 import { gallery } from '../data/gallery';
 import type { Language } from '../i18n/routes';
 import { ui } from '../i18n/ui';
+import Icon from './Icon.astro';
 
 interface Props {
   language: Language;
@@ -45,14 +46,14 @@ const photos = await Promise.all(
   <img alt="" />
   <p id="viewer-caption" aria-live="polite"></p>
   <div class="buttons">
-    <button type="button" data-step="-1">
-      {previous}
+    <button type="button" data-step="-1" aria-label={previous} title={previous}>
+      <Icon name="previous" />
     </button>
-    <button type="button" data-step="1">
-      {next}
+    <button type="button" data-step="1" aria-label={next} title={next}>
+      <Icon name="next" />
     </button>
-    <button type="button" data-close>
-      {close}
+    <button type="button" data-close aria-label={close} title={close}>
+      <Icon name="close" />
     </button>
   </div>
 </dialog>
@@ -175,18 +176,19 @@ const photos = await Promise.all(
   }
 
   button {
-    min-height: 2.75rem;
-    padding-inline: 1rem;
-    border: 1px solid currentcolor;
-    background: none;
-    color: var(--heading);
-    font: inherit;
-    font-size: 0.875rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: #000;
+    color: #fff;
     cursor: pointer;
   }
 
   button:hover {
-    background: #e6e6e6;
+    background: #333;
   }
 
   @keyframes appear {

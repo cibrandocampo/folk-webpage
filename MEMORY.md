@@ -22,6 +22,8 @@
   `none`. Use the longhands or repeat the name.
 - **One style sheet for all pages**: every section comes from the same route file, so a `:global()` rule in one
   layout reaches the others. Limit it with `:has()`.
+- **A page in transition takes no clicks**: view transitions send them to `<html>` until the animation ends. `Base.astro`
+  ends it and passes the click on.
 - **Vimeo's player sometimes stays on its spinner**: it is Vimeo's anti-robot check, not the video or this site;
   it also happens on player.vimeo.com alone, and more likely behind a VPN. All five videos were seen playing on
   2026-12-24.
