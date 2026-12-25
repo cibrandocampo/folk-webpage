@@ -1,9 +1,18 @@
+# One weekly PR for the whole repository: every entry joins the multi-ecosystem group `weekly`, so CI
+# checks all the updates together.
 version: 2
+
+multi-ecosystem-groups:
+  weekly:
+    schedule:
+      interval: weekly
+    assignees: ["cibrandocampo"]
+
 updates:
   - package-ecosystem: npm
     directory: /frontend
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
     ignore:
       # eslint-plugin-jsx-a11y 6.x accepts ESLint ≤ 9, and eslint-plugin-astro ≥ 2 needs ESLint 10.
       - dependency-name: "eslint"
@@ -15,19 +24,16 @@ updates:
       # @astrojs/check and @typescript-eslint/parser do not accept TypeScript 7 yet.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-    groups:
-      npm:
-        patterns: ["*"]
-  # A Playwright update comes in two PRs, package and image: join them, the versions must match.
+  # The Playwright package and its image must have the same version: in one PR they arrive together.
   - package-ecosystem: npm
     directory: /e2e
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
   - package-ecosystem: docker
     directories: ["/dev", "/e2e"]
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
