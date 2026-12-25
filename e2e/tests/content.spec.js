@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test';
 import { pages } from './site.js';
 
 const videoLinks = [
-  'https://www.youtube.com/watch?v=D8SjZtZQjbE',
   'https://vimeo.com/79663652',
   'https://vimeo.com/79175476',
   'https://vimeo.com/77670038',
   'https://vimeo.com/7211118',
+  'https://www.youtube.com/watch?v=D8SjZtZQjbE',
   'https://vimeo.com/78149298',
 ];
 const versions = (path) => Object.values(pages.find((page) => page.path === path).versions);
@@ -32,7 +32,7 @@ for (const [language, path] of Object.entries(aboutPages)) {
     await expect(main.getByText('Pepe Quintas')).toBeVisible();
     await expect(main.locator('img')).toHaveCount(5);
     const youtube = 'https://www.youtube.com/watch?v=cmLQCBhyyXc';
-    expect(await hrefs(main.locator('a:has(img)'))).toEqual([videoLinks[3], youtube]);
+    expect(await hrefs(main.locator('a:has(img)'))).toEqual([videoLinks[2], youtube]);
     expect(asked).toEqual([]);
 
     const players = [

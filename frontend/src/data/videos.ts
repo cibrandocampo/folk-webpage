@@ -20,13 +20,6 @@ interface Video {
 }
 
 export const videos: Video[] = [
-  {
-    title: 'Fiestra sobre a cidade',
-    id: 'D8SjZtZQjbE',
-    ratio: 16 / 9,
-    still: fiestra,
-    plain: true,
-  },
   { title: 'Xan das Congostras', id: 79663652, ratio: 640 / 350, still: congostras },
   {
     title: 'Unha Noite na Eira do Trigo (en Celanova)',
@@ -46,6 +39,13 @@ export const videos: Video[] = [
     id: 7211118,
     ratio: 640 / 352,
     still: olimia,
+    plain: true,
+  },
+  {
+    title: 'Fiestra sobre a cidade',
+    id: 'D8SjZtZQjbE',
+    ratio: 16 / 9,
+    still: fiestra,
     plain: true,
   },
   {
