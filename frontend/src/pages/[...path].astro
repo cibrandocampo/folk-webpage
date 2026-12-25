@@ -1,0 +1,35 @@
+---
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Discography from '../components/Discography.astro';
+import Gallery from '../components/Gallery.astro';
+import Live from '../components/Live.astro';
+import Music from '../components/Music.astro';
+import Videos from '../components/Videos.astro';
+import { pages } from '../i18n/routes';
+import Home from '../layouts/Home.astro';
+import Page from '../layouts/Page.astro';
+
+export function getStaticPaths() {
+  return pages.map(({ section, language, path }) => ({
+    params: { path: path.replace(/^\/|\/$/g, '') || undefined },
+    props: { section, language },
+  }));
+}
+
+const { section, language } = Astro.props;
+---
+
+{section === 'home' ? (
+  <Home {language} />
+) : (
+  <Page {section} {language}>
+    {section === 'about' && <About {language} />}
+    {section === 'live' && <Live {language} />}
+    {section === 'gallery' && <Gallery {language} />}
+    {section === 'discography' && <Discography {language} />}
+    {section === 'music' && <Music {language} />}
+    {section === 'videos' && <Videos {language} />}
+    {section === 'contact' && <Contact {language} />}
+  </Page>
+)}

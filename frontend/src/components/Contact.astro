@@ -1,0 +1,92 @@
+---
+import { contact } from '../data/contact';
+import { links } from '../data/links';
+import type { Language } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  language: Language;
+}
+
+const { intro, phone, email, elsewhere } = ui[Astro.props.language].contact;
+const networks = [
+  ['spotify', 'Spotify', links.spotify],
+  ['instagram', 'Instagram', links.instagram],
+  ['facebook', 'Facebook', links.facebook],
+  ['wikipedia', 'Wikipedia', links.wikipedia],
+] as const;
+---
+
+<p>{intro}</p>
+<ul class="direct">
+  <li>
+    <Icon name="phone" />
+    <a href={`tel:${contact.phone}`} aria-label={`${phone} ${contact.name}, ${contact.phoneLabel}`}>
+      {contact.name} · {contact.phoneLabel}
+    </a>
+  </li>
+  <li>
+    <Icon name="email" />
+    <a href={`mailto:${contact.email}`} aria-label={`${email} ${contact.email}`}>
+      {contact.email}
+    </a>
+  </li>
+</ul>
+<nav aria-label={elsewhere}>
+  <ul class="networks">
+    {networks.map(([icon, name, url]) => (
+      <li>
+        <a href={url} aria-label={name} title={name}>
+          <Icon name={icon} />
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .direct li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--heading);
+  }
+
+  .direct a {
+    padding-block: 0.625rem;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .direct a:hover {
+    text-decoration: underline;
+  }
+
+  .networks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 2rem;
+  }
+
+  .networks a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: #000;
+    color: #fff;
+  }
+
+  .networks a:hover {
+    background: #333;
+  }
+</style>

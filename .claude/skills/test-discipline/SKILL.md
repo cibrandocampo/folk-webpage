@@ -87,8 +87,8 @@ If the failure points to infrastructure (build pipeline, caching, env mismatch):
 
 | Check | Runs with | Notes |
 |---|---|---|
-| Lint, types, build | `make qa` | what CI runs |
-| End-to-end | `make e2e` (Playwright in Docker against the production build) | arrives with the site plan; no `force`, no `waitForTimeout` |
+| Lint, types, build | `make qa` | |
+| End-to-end | `make e2e` (Playwright in Docker against the production build) | the pages come from the built sitemap, so a new page is tested without changes; no `force`, no `waitForTimeout` |
 
 "Three consecutive green runs" means three runs of the suite you touched. Evidence files go to
 `docs/tasks/evidence/<task>/` (git-ignored).

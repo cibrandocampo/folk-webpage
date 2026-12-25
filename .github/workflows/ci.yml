@@ -25,3 +25,62 @@ jobs:
 
       - name: Lint, types and build
         run: make qa
+
+      - name: Keep the build for the end-to-end job
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: frontend/dist
+          retention-days: 1
+
+  e2e:
+    name: End-to-end
+    needs: frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Get the build
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: frontend/dist
+
+      - name: Let the image's node user write in the checkout
+        run: chmod -R a+rwX frontend
+
+      - name: Run the suite
+        run: make e2e-run
+
+      - name: Keep the report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: e2e/artifacts/
+          retention-days: 14
+
+  deploy:
+    name: Publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [frontend, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the build the suite has tested
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - uses: actions/deploy-pages@v5
+        id: deployment

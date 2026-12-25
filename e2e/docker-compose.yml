@@ -1,0 +1,35 @@
+# End-to-end stack, run with `make e2e`: `astro preview` of the existing frontend/dist, and Playwright.
+name: folk-webpage-e2e
+
+services:
+  site:
+    build:
+      context: ..
+      dockerfile: dev/Dockerfile
+    command: npm run preview
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4321/"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  playwright:
+    build:
+      context: ..
+      dockerfile: e2e/Dockerfile
+    # Shares the site's network to reach it as localhost: `astro preview` answers 403 to other hosts.
+    network_mode: "service:site"
+    ipc: host
+    environment:
+      HOME: /tmp
+    # The report in the bind mount belongs to the host user.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ./artifacts:/e2e/artifacts
+      - ../frontend/dist:/dist:ro
+    depends_on:
+      site:
+        condition: service_healthy
