@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { pages } from './site.js';
 
 const videoLinks = [
+  'https://www.youtube.com/watch?v=D8SjZtZQjbE',
   'https://vimeo.com/79663652',
   'https://vimeo.com/79175476',
   'https://vimeo.com/77670038',
@@ -31,7 +32,7 @@ for (const [language, path] of Object.entries(aboutPages)) {
     await expect(main.getByText('Pepe Quintas')).toBeVisible();
     await expect(main.locator('img')).toHaveCount(5);
     const youtube = 'https://www.youtube.com/watch?v=cmLQCBhyyXc';
-    expect(await hrefs(main.locator('a:has(img)'))).toEqual([videoLinks[2], youtube]);
+    expect(await hrefs(main.locator('a:has(img)'))).toEqual([videoLinks[3], youtube]);
     expect(asked).toEqual([]);
 
     const players = [
@@ -70,13 +71,15 @@ for (const path of versions('/audiovisuais/')) {
       await expect(main.locator('iframe')).toHaveCount(1);
       const player = main.locator('article').nth(index).locator('iframe');
       await expect(player).toBeFocused();
-      const id = link.split('/').pop();
+      const id = link.split(/[/=]/).pop();
       await expect(player).toHaveAttribute(
         'src',
-        `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`,
+        link.includes('youtube')
+          ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`
+          : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`,
       );
     }
-    await expect(main.locator('.still')).toHaveCount(4);
+    await expect(main.locator('.still')).toHaveCount(5);
     // The last one, 640×408, has the shape of its film: no black bars.
     const { width, height } = await main.locator('iframe').boundingBox();
     expect(width / height).toBeCloseTo(640 / 408, 1);
@@ -120,9 +123,9 @@ test('ctrl-click opens the video on Vimeo, in another tab', async ({ page, conte
   const opened = context.waitForEvent('page');
   await page
     .locator('.still')
-    .first()
+    .last()
     .click({ modifiers: ['ControlOrMeta'] });
-  await expect(await opened).toHaveURL(videoLinks[0]);
+  await expect(await opened).toHaveURL(videoLinks.at(-1));
   await expect(page.locator('iframe')).toHaveCount(0);
 });
 

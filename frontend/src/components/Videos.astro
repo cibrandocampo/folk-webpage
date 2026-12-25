@@ -11,19 +11,21 @@ interface Props {
 const { collaborationIn, play } = ui[Astro.props.language].videos;
 ---
 
-{videos.map(({ title, collaboration, id, ratio, still }) => (
+{videos.map(({ title, collaboration, id, ratio, still, plain }) => (
   <article>
     <h2 id={`video-${id}`}>
       {collaboration && collaborationIn} <span lang="gl">{title}</span>
     </h2>
     <a
-      class:list={['still', { poster: collaboration }]}
-      href={`https://vimeo.com/${id}`}
+      class:list={['still', { plain }]}
+      href={
+        typeof id === 'number' ? `https://vimeo.com/${id}` : `https://www.youtube.com/watch?v=${id}`
+      }
       data-title={title}
       style={`--ratio: ${ratio}`}
       aria-describedby={`video-${id}`}
     >
-      <Image src={still} alt={play} />
+      <Image src={still} alt={play} width={Math.min(still.width, 1216)} />
     </a>
   </article>
 ))}
@@ -50,9 +52,8 @@ const { collaborationIn, play } = ui[Astro.props.language].videos;
     height: auto;
   }
 
-  /* The band's own stills already have a play button drawn on them; the film posters do not. */
-  .poster::before,
-  .poster::after {
+  .plain::before,
+  .plain::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -61,14 +62,14 @@ const { collaborationIn, play } = ui[Astro.props.language].videos;
     margin: auto;
   }
 
-  .poster::before {
+  .plain::before {
     box-sizing: border-box;
     border: 0.625rem solid #ddd;
     border-radius: 50%;
     background: rgb(0 0 0 / 0.5);
   }
 
-  .poster::after {
+  .plain::after {
     background: #ddd;
     clip-path: polygon(38% 30%, 38% 70%, 72% 50%);
   }
