@@ -1,6 +1,6 @@
 ---
 name: frontend-patterns
-description: Frontend conventions of this site — Astro structure, languages and routes, content, images, audio, the visual system inherited from the original site, accessibility and privacy. Use when writing or reviewing anything under frontend/.
+description: Frontend conventions of this site — Astro structure, languages and routes, content, images, music, the visual system inherited from the original site, accessibility and privacy. Use when writing or reviewing anything under frontend/.
 ---
 
 # Frontend patterns
@@ -17,22 +17,25 @@ cannot do it, and every page must be readable without JavaScript.
 - Every page exists in the three languages. The language switch leads to the same page, not to the home.
 - `<html lang>`, canonical and `hreflang` come from the layout. Mark text in another language with `lang`
   (song titles, lyrics and the track notes left untranslated are Galician on every version).
-- Slugs are translated: menu, language switch, `hreflang` and sitemap all read the one route map. Never write a path by hand.
+- Slugs are translated: menu, language switch, `hreflang` and sitemap all read the one route map. Never write a path by hand
+  (except the links to the videos page in `content/about/`, which are Markdown and have a test).
 
 ## Content
 
-- Texts come from `old/` and are the band's: do not rewrite them. Report mistakes, do not silently fix them.
-- Texts that change by language live apart from data that does not (track lists, audio files, video links).
+- Texts come from `old/` and are the band's, corrected at the user's request (T008), with the English rewritten:
+  do not rewrite them further. Report mistakes, do not silently fix them. Surnames and lyrics' dialect stay.
+- Texts that change by language live apart from data that does not (track lists, Spotify ids, video links).
 - Never invent facts, names or dates about the band.
 
-## Images and audio
+## Images and music
 
 - Images through Astro's `<Image>` / `<Picture>` from `src/`, so they are resized and lose their metadata.
   Never upscale, except the full-screen background. The originals are small: lay them out at a size they can fill.
 - Source files are public too: remove metadata when copying them into the repository, without re-encoding
-  (`exiftool -all= --icc_profile:all` for images, ffmpeg for audio, in a container).
+  (`exiftool -all= --icc_profile:all`, in a container).
+- Icons: `Icon.astro`, inline and decorative; an icon alone in a link or button needs `aria-label` and `title`.
 - `alt` describes the picture in the page's language; decorative images get `alt=""`.
-- Audio: native `<audio controls preload="none">`. Never play anything automatically.
+- Music: Spotify's player, on the music page only. No audio files of our own. Never play anything automatically.
 
 ## Visual system (from the original site)
 
@@ -43,7 +46,7 @@ cannot do it, and every page must be readable without JavaScript.
 - Palette: black, white and greys. Colour comes from the photos and covers.
 - Small screens: the panel takes the full width, the menu collapses into a
   native popover on section pages (never on the home), the page scrolls normally.
-  No inner scroll areas at any size.
+  No inner scroll areas at any size, except the open menu when a phone in landscape cannot show it whole.
 
 ## Accessibility (WCAG 2.2 AA)
 
@@ -53,5 +56,6 @@ no horizontal scroll at 320 px.
 
 ## Privacy
 
-No analytics, cookies, embeds or third-party requests on load. Fonts are self-hosted. Videos and
-social networks are plain links.
+No analytics, cookies, embeds or third-party requests on load. The Spotify, Vimeo and YouTube players load only when
+the visitor presses play. Where there is a player there is no text link to the same thing. Fonts are self-hosted. Social networks
+are plain links, shown as icons on the contact page.

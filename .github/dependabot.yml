@@ -24,8 +24,13 @@ updates:
       # @astrojs/check and @typescript-eslint/parser do not accept TypeScript 7 yet.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+  # The Playwright package and its image must have the same version: in one PR they arrive together.
+  - package-ecosystem: npm
+    directory: /e2e
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
   - package-ecosystem: docker
-    directory: /dev
+    directories: ["/dev", "/e2e"]
     patterns: ["*"]
     multi-ecosystem-group: weekly
   - package-ecosystem: github-actions

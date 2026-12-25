@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import { videosData } from '../data/structured';
+import { videos } from '../data/videos';
+import type { Language } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { collaborationIn, play } = ui[language].videos;
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(videosData(Astro.site!, language))}
+/>
+{videos.map(({ title, collaboration, id, ratio, still, plain }) => (
+  <article>
+    <h2 id={`video-${id}`}>
+      {collaboration && collaborationIn} <span lang="gl">{title}</span>
+    </h2>
+    <a
+      class:list={['still', { plain }]}
+      href={
+        typeof id === 'number' ? `https://vimeo.com/${id}` : `https://www.youtube.com/watch?v=${id}`
+      }
+      data-title={title}
+      style={`--ratio: ${ratio}`}
+      aria-describedby={`video-${id}`}
+    >
+      <Image src={still} alt={play} width={Math.min(still.width, 1216)} />
+    </a>
+  </article>
+))}
+
+<script>
+  import '../scripts/videos';
+</script>
+
+<style>
+  article + article {
+    margin-block-start: 2.5rem;
+  }
+
+  .still {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .plain::before,
+  .plain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 5.5rem;
+    height: 5.5rem;
+    margin: auto;
+  }
+
+  .plain::before {
+    box-sizing: border-box;
+    border: 0.625rem solid #ddd;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  .plain::after {
+    background: #ddd;
+    clip-path: polygon(38% 30%, 38% 70%, 72% 50%);
+  }
+</style>

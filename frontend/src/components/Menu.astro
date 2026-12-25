@@ -1,0 +1,218 @@
+---
+import { languages, pathOf, sections, type Language, type Section } from '../i18n/routes';
+import { languageNames, ui } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  section: Section;
+  language: Language;
+  /** On small screens, hides the menu behind a button. */
+  collapsible: boolean;
+}
+
+const { section, language, collapsible } = Astro.props;
+const labels = ui[language];
+const entries = sections.filter((entry) => entry !== 'home');
+---
+
+{collapsible && (
+  <button type="button" popovertarget="menu">
+    <Icon name="menu" />
+    {labels.menuButton}
+  </button>
+)}
+<div id="menu" popover={collapsible ? 'auto' : undefined}>
+  <nav class="sections" aria-label={labels.mainMenu}>
+    <ul>
+      {entries.map((entry) => (
+        <li>
+          <a href={pathOf(entry, language)} aria-current={entry === section ? 'page' : undefined}>
+            {labels.sections[entry]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <nav class="languages" aria-label={labels.languageMenu}>
+    <ul>
+      {languages.map((other) => (
+        <li>
+          <a
+            href={pathOf(section, other)}
+            hreflang={other}
+            lang={other}
+            aria-current={other === language ? 'page' : undefined}
+          >
+            {languageNames[other]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .sections a {
+    padding: 0.6875rem 0.625rem; /* 44 px high: a finger's target, also on tablets */
+    font-size: 0.875rem;
+    text-transform: uppercase;
+  }
+
+  /* Two marks: black for the current section, and light grey, growing from the left, under the pointer. */
+  .sections a {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .sections a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #e6e6e6;
+    scale: 0 1;
+    transform-origin: left;
+  }
+
+  .sections a[aria-current] {
+    color: #fff;
+  }
+
+  .sections a:is(:hover, :focus-visible, [aria-current])::before {
+    scale: 1;
+  }
+
+  .sections a[aria-current]::before {
+    background: #000;
+  }
+
+  /* Only where the menu is always in sight, not in the pop-up of phones. */
+  @media (width >= 48rem) {
+    .sections a[aria-current]::before {
+      view-transition-name: current;
+    }
+  }
+
+  /* While the mark slides over it, the text keeps its dark colour: see styles/transitions.css. */
+  :global(:root:active-view-transition) .sections a[aria-current] {
+    color: var(--heading);
+  }
+
+  /* High contrast modes remove the background of the mark. */
+  @media (forced-colors: active) {
+    .sections a[aria-current] {
+      text-decoration: underline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sections a::before {
+      transition: scale 0.5s cubic-bezier(0.25, 0.6, 0.3, 1);
+    }
+  }
+
+  .languages ul {
+    display: flex;
+    gap: 0.75rem;
+    padding-inline: 0.625rem;
+  }
+
+  .languages a {
+    padding-block: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .languages a:hover,
+  .languages a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .languages a[aria-current] {
+    font-weight: 700;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid currentcolor;
+    background: none;
+    color: var(--heading);
+    font: inherit;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    anchor-name: --menu-button;
+  }
+
+  #menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  @media (width < 48rem) {
+    #menu[popover] {
+      position: fixed;
+      inset: 6.5rem 0 auto;
+      inset-block-start: calc(anchor(--menu-button bottom) + 1rem);
+      box-sizing: border-box;
+      width: auto;
+      max-height: calc(100dvh - 7rem);
+      margin: 0;
+      padding: 0.75rem 1.25rem 1.25rem;
+      border: 0;
+      border-block: 1px solid var(--line);
+      background: #fff;
+      color: inherit;
+      overflow: auto;
+    }
+
+    #menu[popover]:not(:popover-open) {
+      display: none;
+    }
+
+    #menu[popover]::backdrop {
+      background: rgb(0 0 0 / 0.4);
+    }
+  }
+
+  @media (width >= 48rem) {
+    button {
+      display: none;
+    }
+
+    #menu {
+      position: static;
+      flex: 1;
+      justify-content: space-between;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      overflow: visible;
+    }
+
+    .languages ul {
+      gap: 0.625rem;
+    }
+  }
+</style>

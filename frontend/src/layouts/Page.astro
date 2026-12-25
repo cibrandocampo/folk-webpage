@@ -1,0 +1,124 @@
+---
+import Logo from '../components/Logo.astro';
+import Menu from '../components/Menu.astro';
+import { pathOf, type Language, type Section } from '../i18n/routes';
+import { siteName, ui } from '../i18n/ui';
+import Base from './Base.astro';
+
+interface Props {
+  section: Exclude<Section, 'home'>;
+  language: Language;
+}
+
+const { section, language } = Astro.props;
+const labels = ui[language];
+const heading = labels.sections[section];
+---
+
+<Base
+  title={`${heading} | ${siteName}`}
+  {language}
+  page={{ section, description: labels.descriptions[section] }}
+>
+  <a class="skip" href="#content">
+    {labels.skipToContent}
+  </a>
+  <div class="panel">
+    <header>
+      <a class="logo" href={pathOf('home', language)}>
+        <Logo />
+      </a>
+      <Menu {section} {language} collapsible />
+    </header>
+    <main id="content" tabindex="-1">
+      <h1>{heading}</h1>
+      <slot />
+    </main>
+  </div>
+</Base>
+
+<style>
+  .skip {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    background: #000;
+    color: #fff;
+  }
+
+  .skip:not(:focus) {
+    transform: translateY(-110%);
+  }
+
+  .panel {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+  }
+
+  header,
+  main {
+    background: #fff;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .logo {
+    width: 90px;
+  }
+
+  main {
+    padding: 1rem 1.25rem 3rem;
+    outline: none;
+    view-transition-name: content;
+  }
+
+  h1 {
+    width: fit-content;
+    view-transition-name: title;
+  }
+
+  @media (width >= 48rem) {
+    .panel {
+      grid-template: auto / var(--sidebar) minmax(0, 1fr);
+      background: linear-gradient(#fff, #fff) left / var(--sidebar) 100% no-repeat; /* below the menu */
+      width: var(--panel);
+      min-height: var(--panel-height);
+      margin: var(--panel-top) 0 var(--panel-top) var(--panel-left);
+    }
+
+    header {
+      box-sizing: border-box;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: start;
+      gap: 2rem;
+      height: var(--panel-height);
+      padding: var(--sidebar-padding);
+      view-transition-name: sidebar;
+    }
+
+    .logo {
+      width: auto;
+      margin-inline: auto;
+    }
+
+    main {
+      padding: 2.625rem 2.5rem;
+    }
+
+    /* The menu stays in view along long pages, when the window is tall enough to show it whole. */
+    @media (height >= 37.25rem) {
+      header {
+        position: sticky;
+        top: 0;
+      }
+    }
+  }
+</style>

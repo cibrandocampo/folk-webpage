@@ -1,32 +1,127 @@
 ---
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { Image } from 'astro:assets';
+import openSans from '../assets/fonts/open-sans.woff2?url';
+import titleFont from '../assets/fonts/nothing-you-could-do.woff2?url';
+import lake from '../assets/lake.jpg';
+import { alternatesOf, languages, pathOf, type Language, type Section } from '../i18n/routes';
+import { openGraphLocales, siteName } from '../i18n/ui';
 import '../styles/base.css';
+import '../styles/transitions.css';
 
 interface Props {
   title: string;
-  description: string;
+  language: Language;
+  /** Content pages only: without it the page is not indexed and declares no canonical or alternates. */
+  page?: { section: Section; description: string };
 }
 
-const { title, description } = Astro.props;
-const lang = Astro.currentLocale ?? 'gl';
+const { title, language, page } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="alternate" hreflang="gl" href={getAbsoluteLocaleUrl('gl')} />
-    <link rel="alternate" hreflang="es" href={getAbsoluteLocaleUrl('es')} />
-    <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en')} />
-    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('gl')} />
+    <link rel="preload" href={openSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#000000" />
+    {page ? (
+      <>
+        <meta name="description" content={page.description} />
+        <link rel="canonical" href={absolute(pathOf(page.section, language))} />
+        {alternatesOf(page.section).map(({ lang, path }) => (
+          <link rel="alternate" hreflang={lang} href={absolute(path)} />
+        ))}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={page.description} />
+        <meta property="og:url" content={absolute(pathOf(page.section, language))} />
+        <meta property="og:image" content={absolute('/share.jpg')} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={siteName} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:locale" content={openGraphLocales[language]} />
+        {languages
+          .filter((other) => other !== language)
+          .map((other) => (
+            <meta property="og:locale:alternate" content={openGraphLocales[other]} />
+          ))}
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <script is:inline>
+      // Tells the page transition which change this is: see styles/transitions.css.
+      addEventListener('pagereveal', ({ viewTransition }) => {
+        if (!viewTransition) return;
+        // While it is animated the page takes no clicks: the first one ends the animation and is passed on.
+        const passOn = ({ target, clientX, clientY, ctrlKey, metaKey, shiftKey }) => {
+          if (target !== document.documentElement) return;
+          viewTransition.skipTransition();
+          if (ctrlKey || metaKey || shiftKey) return;
+          viewTransition.finished.then(() =>
+            document.elementFromPoint(clientX, clientY)?.closest('a, button, summary')?.click(),
+          );
+        };
+        addEventListener('click', passOn);
+        viewTransition.finished.finally(() => removeEventListener('click', passOn));
+
+        const from = window.navigation?.activation?.from?.url;
+        if (!from) return;
+        const isHome = (path) => /^\/(\w\w\/)?$/.test(path);
+        const [fromHome, toHome] = [isHome(new URL(from).pathname), isHome(location.pathname)];
+        viewTransition.types.add(
+          fromHome ? (toHome ? 'still' : 'gather') : toHome ? 'scatter' : 'turn',
+        );
+      });
+    </script>
+    <slot name="head" />
   </head>
   <body>
-    <main>
-      <slot />
-    </main>
+    <div class="backdrop">
+      {/* Decoded with the page: decoded later, the background flashes black on every page change. */}
+      <Image src={lake} alt="" loading="eager" decoding="sync" fetchpriority="high" />
+    </div>
+    <slot />
   </body>
 </html>
+
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #000;
+  }
+
+  .backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The fine diagonal lines the original site drew over the photo. */
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      135deg,
+      rgb(0 0 0 / 0.3) 0 0.7px,
+      transparent 0.7px 3.5355px
+    );
+  }
+</style>

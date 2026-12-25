@@ -1,0 +1,220 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { playlist, records } from '../data/records';
+import type { Language } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  language: Language;
+}
+
+const text = ui[Astro.props.language].music;
+const choices = [
+  { key: '', title: text.best, path: `playlist/${playlist}`, cover: undefined, lang: undefined },
+  ...records
+    .filter(({ spotify }) => spotify)
+    .map(({ year, title, spotify, cover }) => ({
+      key: `${year}`,
+      title,
+      path: `album/${spotify}`,
+      cover,
+      lang: 'gl',
+    })),
+];
+const spotify = 'https://open.spotify.com';
+---
+
+<p>{text.intro}</p>
+
+<div class="player" id="player" data-label={text.player}>
+  <p class="chosen" id="chosen" aria-live="polite">
+    {text.best}
+  </p>
+  <button type="button" class="button" id="load" hidden aria-describedby="chosen">
+    <Icon name="play" />
+    {text.load}
+  </button>
+  <p class="note">{text.note}</p>
+</div>
+<h2>{text.choose}</h2>
+<ul>
+  {choices.map(({ key, title, path, cover, lang }) => (
+    <li>
+      <a href={`${spotify}/${path}`} data-key={key} data-path={path} data-title={title}>
+        {cover ? (
+          <Image src={cover} alt="" />
+        ) : (
+          <span class="best">
+            <Image src={logo} alt="" />
+          </span>
+        )}
+        <span lang={lang}>{title}</span> <small>{key}</small>
+      </a>
+    </li>
+  ))}
+</ul>
+<script>
+  // Nothing is requested from Spotify until its player is asked for.
+  // Without JavaScript, each choice is a link to Spotify.
+  const panel = document.querySelector<HTMLElement>('#player');
+  if (panel) {
+    const load = document.querySelector<HTMLButtonElement>('#load')!;
+    const choices = [...document.querySelectorAll<HTMLAnchorElement>('a[data-path]')];
+    let chosen = choices[0];
+    let player: HTMLIFrameElement | undefined;
+
+    const showPlayer = () => {
+      // A new frame each time: changing the address of the old one would add steps to the history.
+      const frame = document.createElement('iframe');
+      frame.src = `https://open.spotify.com/embed/${chosen.dataset.path}`;
+      frame.title = `${panel.dataset.label}: ${chosen.dataset.title}`;
+      frame.allow = 'autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture';
+      (player ?? panel).replaceWith(frame);
+      player = frame;
+    };
+
+    const choose = (choice: HTMLAnchorElement) => {
+      const changed = choice !== chosen;
+      chosen = choice;
+      for (const each of choices) each.removeAttribute('aria-current');
+      choice.setAttribute('aria-current', 'true');
+      if (player) {
+        if (changed) showPlayer();
+      } else {
+        document.querySelector('#chosen')!.textContent = choice.dataset.title!;
+      }
+    };
+
+    for (const choice of choices) {
+      choice.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        choose(choice);
+        (player ?? panel).scrollIntoView({ block: 'nearest' });
+      });
+    }
+    load.addEventListener('click', () => {
+      showPlayer();
+      player!.focus();
+    });
+    // The Listen buttons of the discography arrive with the year of the record in the address.
+    choose(choices.find(({ dataset }) => dataset.key === location.hash.slice(1)) ?? choices[0]);
+    load.hidden = false;
+  }
+</script>
+
+<style>
+  .player,
+  :global(iframe[src*='spotify']) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 30rem;
+    border: 0;
+    border-radius: 12px; /* that of Spotify's player */
+  }
+
+  .player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: #000;
+    color: #fff;
+    text-align: center;
+  }
+
+  .player p {
+    margin: 0;
+  }
+
+  .chosen {
+    font-family: 'Nothing You Could Do';
+    font-size: 1.75rem;
+  }
+
+  .button {
+    background: #fff;
+    color: #000;
+  }
+
+  .button:hover {
+    background: #ddd;
+  }
+
+  .note {
+    max-width: 28rem;
+    font-size: 0.875rem;
+  }
+
+  h2 {
+    margin-block-start: 2rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    text-decoration: underline;
+  }
+
+  img,
+  .best {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin-block-end: 0.5rem;
+  }
+
+  /* The playlist has no cover: the logo, on white. */
+  .best {
+    display: grid;
+    box-sizing: border-box;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .best img {
+    width: 80%;
+    max-width: 150px;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+
+  small {
+    display: block;
+    font-weight: 400;
+  }
+
+  a[aria-current] > :is(img, .best) {
+    outline: 4px solid #000;
+    outline-offset: 3px;
+  }
+
+  a[aria-current] {
+    font-weight: 700;
+  }
+
+  @media (width >= 48rem) {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 200px));
+    }
+  }
+</style>
